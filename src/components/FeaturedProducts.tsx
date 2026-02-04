@@ -1,61 +1,68 @@
 import { ArrowRight } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 
 const FeaturedProducts = () => {
   const products = [
     {
-      name: "TENS Therapy Unit",
-      description: "Advanced transcutaneous electrical nerve stimulation for effective pain management.",
+      name: "448K TECAR Therapy Unit",
+      description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
       image: "⚡",
     },
     {
-      name: "Ultrasound Therapy",
-      description: "High-frequency therapeutic ultrasound for deep tissue healing and rehabilitation.",
+      name: "1 MHz Ultrasound Therapy Unit",
+      description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
       image: "🔊",
     },
     {
-      name: "LASER Therapy System",
-      description: "Low-level laser therapy equipment for accelerated tissue repair and pain relief.",
+      name: "Dual Probe LASER Therapy Unit",
+      description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
       image: "💡",
     },
   ];
 
   return (
-    <section id="products" className="py-16 md:py-24 bg-muted">
+    <section id="products" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Products</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Discover our range of advanced physiotherapy equipment designed for 
-            healthcare professionals worldwide.
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-heading">Featured Products</h2>
+          <p className="text-muted-foreground max-w-3xl mx-auto">
+            Explore our comprehensive range of medical-grade rehabilitation tools designed for clinical excellence.
           </p>
         </div>
 
         {/* Product Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product, index) => (
-            <Card key={index} className="group hover:shadow-lg transition-shadow bg-background">
-              <CardContent className="p-6">
-                {/* Product Image */}
-                <div className="bg-accent rounded-xl h-48 flex items-center justify-center mb-6">
-                  <span className="text-6xl">{product.image}</span>
-                </div>
+            <div 
+              key={index} 
+              className="group bg-card rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+            >
+              {/* Product Image Container */}
+              <div className="bg-secondary/10 rounded-xl m-3 h-64 flex items-center justify-center overflow-hidden">
+                <span className="text-7xl transform transition-transform duration-500 ease-out group-hover:scale-110">
+                  {product.image}
+                </span>
+              </div>
+              
+              {/* Product Info */}
+              <div className="p-5 pt-3">
+                <h3 className="text-xl font-bold mb-2 text-heading">{product.name}</h3>
+                <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+                  {product.description}
+                </p>
                 
-                {/* Product Info */}
-                <h3 className="text-xl font-semibold mb-2 text-heading">{product.name}</h3>
-                <p className="text-muted-foreground mb-4">{product.description}</p>
-                
-                {/* Link */}
+                {/* Link with smooth animation */}
                 <a
                   href="#"
-                  className="inline-flex items-center text-primary font-medium group-hover:gap-2 transition-all"
+                  className="inline-flex items-center text-primary font-medium text-sm group/link"
                 >
-                  View Product
-                  <ArrowRight className="ml-1 h-4 w-4" />
+                  <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-left after:transition-transform after:duration-300 group-hover/link:after:scale-x-100">
+                    View Product
+                  </span>
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" />
                 </a>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           ))}
         </div>
       </div>
