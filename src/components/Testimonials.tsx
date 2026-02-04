@@ -1,66 +1,99 @@
-import { Star, User } from "lucide-react";
+import { ChevronLeft, ChevronRight, User } from "lucide-react";
+import { useState } from "react";
+
+const testimonials = [
+  {
+    quote: "Sun Medisys Inc's equipment has completely transformed our rehabilitation center. The build quality of the tables is exceptional and our patients love the comfort. Their support team was instrumental during our clinic's expansion.",
+    author: "Dr. Sarah Jenkins",
+    role: "Head Physiotherapist, Apex Sport Rehab",
+  },
+  {
+    quote: "Working with Sun Medisys has improved our operational efficiency in ways we didn't expect. The equipment is intuitive, the quality feels premium, and the support team responds quickly whenever we need assistance.",
+    author: "Dr. Michael Chen",
+    role: "Clinical Director, Wellness Medical Center",
+  },
+  {
+    quote: "The durability and precision of Sun Medisys products have exceeded our expectations. Our patients consistently comment on the comfort and quality of the equipment.",
+    author: "Dr. Emily Roberts",
+    role: "Owner, Premier Physical Therapy",
+  },
+];
 
 const Testimonials = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+  };
+
+  const current = testimonials[currentIndex];
+
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-muted">
       <div className="container mx-auto px-4">
-        {/* Main Container with rounded corners and blue background */}
-        <div className="bg-primary rounded-3xl p-8 md:p-12 lg:p-16">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Left Side - Header */}
-            <div className="text-white">
-              <p className="text-white/80 font-medium tracking-wide uppercase text-sm mb-4">
-                SUCCESS STORIES
-              </p>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-                Trusted by<br />professionals
-              </h2>
-              
-              {/* Stars */}
-              <div className="flex gap-1 mb-3">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-6 w-6 fill-white text-white" />
-                ))}
-              </div>
-              
-              <p className="text-white/90">
-                Rated <span className="font-semibold">4.9/5</span> on Google Listings
-              </p>
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Side - Header */}
+          <div>
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary/30 bg-secondary/5 mb-6">
+              <span className="w-2 h-2 rounded-full bg-secondary"></span>
+              <span className="text-sm font-medium text-secondary">Testimonial</span>
             </div>
 
-            {/* Right Side - Testimonial Card */}
-            <div className="bg-white rounded-2xl p-6 md:p-8 lg:p-10">
-              {/* Quote Icon */}
-              <div className="mb-6">
-                <svg 
-                  viewBox="0 0 40 32" 
-                  className="h-10 w-12 text-primary/30"
-                  fill="currentColor"
-                >
-                  <path d="M0 20.8C0 9.6 7.2 2.4 18.4 0l1.6 4.8C12.8 6.4 9.6 10.4 9.6 14.4c0 1.6 0.8 2.4 2.4 2.4h4.8c2.4 0 4.8 2.4 4.8 4.8v4.8c0 2.4-2.4 4.8-4.8 4.8H4.8C2.4 31.2 0 28.8 0 26.4V20.8z" />
-                </svg>
-              </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-heading mb-6 leading-tight">
+              What our users are<br />saying
+            </h2>
 
-              {/* Testimonial Text */}
-              <blockquote className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 italic">
-                "Sun Medisys Inc's equipment has completely transformed our 
-                rehabilitation center. The build quality of the tables is exceptional 
-                and our patients love the comfort. Their support team was 
-                instrumental during our clinic's expansion
-              </blockquote>
+            <p className="text-muted-foreground text-lg leading-relaxed max-w-md">
+              Our products have delivered consistent and measurable improvements for professionals across various industries.
+            </p>
+          </div>
 
+          {/* Right Side - Testimonial Card */}
+          <div className="bg-background rounded-2xl p-8 md:p-10 shadow-sm">
+            {/* Quote Icon */}
+            <div className="mb-6">
+              <span className="text-6xl font-serif text-muted-foreground/20 leading-none">"</span>
+            </div>
+
+            {/* Testimonial Text */}
+            <blockquote className="text-muted-foreground text-lg leading-relaxed mb-8">
+              "{current.quote}"
+            </blockquote>
+
+            {/* Author and Navigation Row */}
+            <div className="flex items-center justify-between">
               {/* Author */}
               <div className="flex items-center gap-4">
-                {/* Profile Icon - Simple User SVG placeholder */}
-                <div className="h-14 w-14 rounded-full bg-muted flex items-center justify-center overflow-hidden">
-                  <User className="h-8 w-8 text-muted-foreground" />
+                <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center overflow-hidden">
+                  <User className="h-6 w-6 text-muted-foreground" />
                 </div>
                 <div>
-                  <div className="font-semibold text-heading">Dr. Sarah Jenkins</div>
-                  <div className="text-sm text-muted-foreground">
-                    Head Physiotherapist, Apex Sport Rehab
-                  </div>
+                  <div className="font-semibold text-heading">{current.author}</div>
+                  <div className="text-sm text-muted-foreground">{current.role}</div>
                 </div>
+              </div>
+
+              {/* Navigation Arrows */}
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handlePrev}
+                  className="h-10 w-10 rounded-full border border-border bg-background flex items-center justify-center text-muted-foreground hover:text-heading hover:border-primary transition-colors"
+                  aria-label="Previous testimonial"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="h-10 w-10 rounded-full bg-secondary text-white flex items-center justify-center hover:bg-secondary/90 transition-colors"
+                  aria-label="Next testimonial"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
               </div>
             </div>
           </div>
