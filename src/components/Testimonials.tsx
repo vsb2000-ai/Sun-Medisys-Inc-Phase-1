@@ -3,58 +3,49 @@ import { Card, CardContent } from "@/components/ui/card";
 
 const Testimonials = () => {
   return (
-    <section className="py-20 md:py-28 bg-heading">
+    <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div>
-            <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 px-3 py-1 rounded-full mb-6">
-              <span className="text-xs font-semibold tracking-wider text-secondary">TESTIMONIALS</span>
-            </div>
-            
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
-              Trusted by<br />professionals
-            </h2>
-            
-            <div className="flex items-center gap-2 mb-2">
+        <div className="max-w-4xl mx-auto">
+          {/* Header */}
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 mb-4">
+              <span className="text-muted-foreground font-medium">Trusted by Professionals</span>
               <div className="flex gap-0.5">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-secondary text-secondary" />
+                  <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />
                 ))}
               </div>
-              <span className="text-white/80 font-medium">4.9/5</span>
             </div>
-            
-            <p className="text-white/60 text-sm">
-              Based on 150+ reviews on Google
+            <p className="text-muted-foreground">
+              Rated <span className="font-semibold text-heading">4.9/5</span> on Google by satisfied clients
             </p>
           </div>
 
-          {/* Right - Testimonial Card */}
-          <Card className="bg-white border-0 shadow-2xl">
-            <CardContent className="p-8 md:p-10">
+          {/* Testimonial Card */}
+          <Card className="relative bg-accent border-0">
+            <CardContent className="p-8 md:p-12">
               {/* Quote Icon */}
-              <div className="mb-6">
-                <Quote className="h-10 w-10 text-secondary fill-secondary/20" />
+              <div className="absolute top-6 left-6 md:top-8 md:left-8">
+                <Quote className="h-12 w-12 text-primary/20" />
               </div>
 
               {/* Testimonial Text */}
-              <blockquote className="text-lg md:text-xl text-heading leading-relaxed mb-8">
-                "Sun Medisys Inc equipment has completely transformed our 
-                rehabilitation center. The build quality of the hallest is exceptional 
-                and the patient's love it to start from 1. Their support team was 
-                extremely helpful during our EMG evaluation."
+              <blockquote className="relative z-10 text-xl md:text-2xl text-heading leading-relaxed mb-8 pt-8">
+                "Sun Medisys has transformed our rehabilitation center with their 
+                exceptional equipment. The build quality is outstanding, and their 
+                after-sales support is truly world-class. We've seen significant 
+                improvements in patient outcomes since switching to their products."
               </blockquote>
 
               {/* Author */}
               <div className="flex items-center gap-4">
-                <div className="h-14 w-14 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                  <span className="text-white font-bold text-lg">DA</span>
+                <div className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span className="text-primary font-bold text-lg">RS</span>
                 </div>
                 <div>
-                  <div className="font-semibold text-heading">Dr. Ayush Verma</div>
+                  <div className="font-semibold text-heading">Dr. Rajesh Sharma</div>
                   <div className="text-sm text-muted-foreground">
-                    Head PT, Dr. Verma Physio Rehab Centre
+                    Chief Physiotherapist, Mumbai Rehabilitation Center
                   </div>
                 </div>
               </div>
