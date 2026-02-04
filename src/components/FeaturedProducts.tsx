@@ -35,17 +35,17 @@ const FeaturedProducts = () => {
           {products.map((product, index) => (
             <div 
               key={index} 
-              className="group bg-card rounded-2xl shadow-sm hover:shadow-lg transition-shadow duration-300 overflow-hidden"
+              className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
             >
               {/* Product Image Container */}
-              <div className="bg-secondary/10 rounded-xl m-3 h-64 flex items-center justify-center overflow-hidden">
+              <div className="bg-secondary/10 rounded-t-2xl h-64 flex items-center justify-center overflow-hidden">
                 <span className="text-7xl transform transition-transform duration-500 ease-out group-hover:scale-110">
                   {product.image}
                 </span>
               </div>
               
               {/* Product Info */}
-              <div className="p-5 pt-3">
+              <div className="p-6">
                 <h3 className="text-xl font-bold mb-2 text-heading">{product.name}</h3>
                 <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
                   {product.description}
@@ -54,9 +54,9 @@ const FeaturedProducts = () => {
                 {/* Link with smooth animation on card hover */}
                 <a
                   href="#"
-                  className="inline-flex items-center text-primary font-medium text-sm"
+                  className="inline-flex items-center text-secondary font-medium text-sm"
                 >
-                  <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+                  <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-secondary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
                     View Product
                   </span>
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
