@@ -2,50 +2,55 @@ import { Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
 
 const Footer = () => {
   const productLinks = [
-    "TENS Therapy",
-    "Ultrasound Therapy",
-    "LASER Therapy",
-    "Interferential Therapy",
-    "Special Equipment",
+    "Therapy Equipments",
+    "IFT Machines",
+    "LASER Equipment",
+    "Wax TENS + MS Therapy",
+    "Exercise + Rehab Therapy",
+    "Others + Misc.",
   ];
 
-  const quickLinks = [
-    "Home",
-    "Products",
-    "About Us",
-    "Contact Us",
+  const searchingLinks = [
+    "Ultrasound Therapy",
+    "Short Wave",
+    "Muscle Stimulators",
+    "Traction Equipment",
+    "Exercise Equipment",
+    "Others and Others",
   ];
 
   const companyLinks = [
-    "About Company",
-    "Our Team",
-    "Careers",
-    "Blog",
+    { name: "About Us", href: "#about" },
+    { name: "Contact Us", href: "#contact" },
+    { name: "Inquiry Form", href: "#inquiry" },
+    { name: "Jobs", href: "#" },
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
     { icon: Linkedin, href: "#", label: "LinkedIn" },
     { icon: Instagram, href: "#", label: "Instagram" },
   ];
 
   return (
     <footer id="contact" className="bg-heading text-white">
-      <div className="container mx-auto px-4 py-12 md:py-16">
+      <div className="container mx-auto px-4 py-14 md:py-20">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
           {/* Company Info */}
           <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">SM</span>
+            <div className="flex items-center gap-2 mb-5">
+              <div className="grid grid-cols-2 gap-0.5">
+                <div className="h-2 w-2 bg-white rounded-sm"></div>
+                <div className="h-2 w-2 bg-white rounded-sm"></div>
+                <div className="h-2 w-2 bg-white rounded-sm"></div>
+                <div className="h-2 w-2 bg-white rounded-sm"></div>
               </div>
-              <span className="font-bold text-xl">Sun Medisys</span>
+              <span className="font-bold text-lg">Sun Medisys Inc</span>
             </div>
-            <p className="text-white/70 text-sm mb-4 max-w-xs">
-              Leading manufacturer of advanced physiotherapy equipment, 
-              empowering healthcare professionals worldwide.
+            <p className="text-white/60 text-sm mb-5 max-w-xs leading-relaxed">
+              Leading manufacturer of advanced physiotherapy equipment. 
+              Empowering healthcare professionals with innovative 
+              rehab technology.
             </p>
             
             {/* Social Icons */}
@@ -68,13 +73,13 @@ const Footer = () => {
 
           {/* Products */}
           <div>
-            <h4 className="font-semibold mb-4">Products</h4>
-            <ul className="space-y-2">
+            <h4 className="font-semibold mb-5">Products</h4>
+            <ul className="space-y-3">
               {productLinks.map((link) => (
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -83,15 +88,15 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Quick Links */}
+          {/* Searching */}
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
+            <h4 className="font-semibold mb-5">Searching</h4>
+            <ul className="space-y-3">
+              {searchingLinks.map((link) => (
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-white/60 hover:text-white transition-colors"
                   >
                     {link}
                   </a>
@@ -102,15 +107,15 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
-            <ul className="space-y-2">
+            <h4 className="font-semibold mb-5">Company</h4>
+            <ul className="space-y-3">
               {companyLinks.map((link) => (
-                <li key={link}>
+                <li key={link.name}>
                   <a
-                    href="#"
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    href={link.href}
+                    className="text-sm text-white/60 hover:text-white transition-colors"
                   >
-                    {link}
+                    {link.name}
                   </a>
                 </li>
               ))}
@@ -120,18 +125,18 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-white/60">
+          <p className="text-sm text-white/50">
             © {new Date().getFullYear()} Sun Medisys Inc. All rights reserved.
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-sm text-white/60 hover:text-white transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-sm text-white/60 hover:text-white transition-colors">
-              Terms of Use
-            </a>
-            <a href="#" className="text-sm text-white/60 hover:text-white transition-colors">
+            <a href="#" className="text-sm text-white/50 hover:text-white transition-colors">
               Sitemap
+            </a>
+            <a href="#" className="text-sm text-white/50 hover:text-white transition-colors">
+              Privacy
+            </a>
+            <a href="#" className="text-sm text-white/50 hover:text-white transition-colors">
+              Terms of Use
             </a>
           </div>
         </div>

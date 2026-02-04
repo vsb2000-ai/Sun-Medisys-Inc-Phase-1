@@ -6,22 +6,25 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { name: "Home", href: "#" },
+    { name: "Home", href: "#", active: true },
     { name: "Products", href: "#products" },
     { name: "About Us", href: "#about" },
     { name: "Contact Us", href: "#contact" },
   ];
 
   return (
-    <nav className="bg-background py-4">
+    <nav className="bg-heading py-4">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
-            <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">SM</span>
+            <div className="grid grid-cols-2 gap-0.5">
+              <div className="h-2 w-2 bg-white rounded-sm"></div>
+              <div className="h-2 w-2 bg-white rounded-sm"></div>
+              <div className="h-2 w-2 bg-white rounded-sm"></div>
+              <div className="h-2 w-2 bg-white rounded-sm"></div>
             </div>
-            <span className="font-bold text-xl text-heading">Sun Medisys</span>
+            <span className="font-bold text-lg text-white">Sun Medisys Inc</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -30,7 +33,11 @@ const Navbar = () => {
               <a
                 key={item.name}
                 href={item.href}
-                className="text-muted-foreground hover:text-heading transition-colors font-medium"
+                className={`text-sm font-medium transition-colors ${
+                  item.active 
+                    ? "text-white" 
+                    : "text-white/70 hover:text-white"
+                }`}
               >
                 {item.name}
               </a>
@@ -39,7 +46,7 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button asChild>
+            <Button className="bg-primary hover:bg-primary/90 text-white rounded-lg" asChild>
               <a href="#inquiry">Inquiry Form</a>
             </Button>
           </div>
@@ -51,28 +58,28 @@ const Navbar = () => {
             aria-label="Toggle menu"
           >
             {isMenuOpen ? (
-              <X className="h-6 w-6 text-heading" />
+              <X className="h-6 w-6 text-white" />
             ) : (
-              <Menu className="h-6 w-6 text-heading" />
+              <Menu className="h-6 w-6 text-white" />
             )}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-border">
+          <div className="md:hidden mt-4 pb-4 border-t border-white/20">
             <div className="flex flex-col gap-4 pt-4">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-muted-foreground hover:text-heading transition-colors font-medium"
+                  className="text-white/80 hover:text-white transition-colors font-medium"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}
                 </a>
               ))}
-              <Button asChild className="w-fit">
+              <Button className="w-fit bg-primary hover:bg-primary/90" asChild>
                 <a href="#inquiry" onClick={() => setIsMenuOpen(false)}>
                   Inquiry Form
                 </a>
