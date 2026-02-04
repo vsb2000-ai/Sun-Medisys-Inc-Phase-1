@@ -239,10 +239,10 @@ const InquiryForm = () => {
           </Form>
 
           {/* Contact Methods */}
-          <div className="flex flex-wrap justify-center gap-6 mt-8 pt-6 border-t border-border">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-border">
             <a
               href="tel:+919876543210"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-heading transition-colors"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-heading transition-colors"
             >
               <Phone className="h-4 w-4 text-primary" />
               <span>+91 98765 43210</span>
@@ -250,7 +250,7 @@ const InquiryForm = () => {
             
             <a
               href="mailto:sales@sunmedisys.com"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-heading transition-colors"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-heading transition-colors"
             >
               <Mail className="h-4 w-4 text-primary" />
               <span>sales@sunmedisys.com</span>
@@ -260,7 +260,7 @@ const InquiryForm = () => {
               href="https://wa.me/919876543210"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-heading transition-colors"
+              className="flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-heading transition-colors"
             >
               <MessageCircle className="h-4 w-4 text-primary" />
               <span>+91 98654 87632</span>
