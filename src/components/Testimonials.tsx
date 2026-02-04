@@ -41,7 +41,7 @@ const Testimonials = () => {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-secondary/30 bg-secondary/5 mb-6">
               <span className="w-2 h-2 rounded-full bg-secondary"></span>
-              <span className="text-sm font-medium text-secondary">Testimonial</span>
+              <span className="text-sm font-medium text-secondary">SUCCESS STORIES</span>
             </div>
 
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-heading mb-6 leading-tight">
