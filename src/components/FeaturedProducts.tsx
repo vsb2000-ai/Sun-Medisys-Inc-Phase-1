@@ -51,15 +51,15 @@ const FeaturedProducts = () => {
                   {product.description}
                 </p>
                 
-                {/* Link with smooth animation */}
+                {/* Link with smooth animation on card hover */}
                 <a
                   href="#"
-                  className="inline-flex items-center text-primary font-medium text-sm group/link"
+                  className="inline-flex items-center text-primary font-medium text-sm"
                 >
-                  <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-left after:transition-transform after:duration-300 group-hover/link:after:scale-x-100">
+                  <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-primary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
                     View Product
                   </span>
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" />
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </div>
             </div>
