@@ -1,27 +1,26 @@
-import { Award, DollarSign, Wrench, Globe } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { ShieldCheck, Truck, Headset, UserCog, ArrowRight } from "lucide-react";
 
 const WhyChooseUs = () => {
   const features = [
     {
-      icon: Award,
+      icon: UserCog,
       title: "Premium Build",
-      description: "High-quality materials and precision engineering for lasting durability and performance.",
+      description: "Built to last with medical grade materials and rigorous quality testing.",
     },
     {
-      icon: DollarSign,
+      icon: ShieldCheck,
       title: "Cost Effective",
-      description: "Competitive pricing without compromising on quality, maximizing value for your investment.",
+      description: "Built to last with medical grade materials and rigorous quality testing.",
     },
     {
-      icon: Wrench,
+      icon: Headset,
       title: "Easy Service",
-      description: "Hassle-free maintenance with readily available spare parts and responsive support.",
+      description: "Built to last with medical grade materials and rigorous quality testing.",
     },
     {
-      icon: Globe,
+      icon: Truck,
       title: "Global Shipping",
-      description: "Worldwide delivery with secure packaging and reliable logistics partners.",
+      description: "Built to last with medical grade materials and rigorous quality testing.",
     },
   ];
 
@@ -29,12 +28,26 @@ const WhyChooseUs = () => {
     <section id="about" className="py-16 md:py-24 bg-muted">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Why Choose Sun Medisys?</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            We are committed to providing healthcare professionals with reliable, 
-            high-quality physiotherapy equipment backed by exceptional service.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-heading italic">
+              Why Choose Sun Medisys Inc?
+            </h2>
+            <p className="text-muted-foreground max-w-2xl">
+              Explore our comprehensive range of medical-grade rehabilitation tools designed for clinical excellence.
+            </p>
+          </div>
+          
+          {/* Explore More Link */}
+          <a
+            href="#"
+            className="inline-flex items-center text-secondary font-medium shrink-0 group"
+          >
+            <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-secondary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+              Explore More About Us
+            </span>
+            <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
         </div>
 
         {/* Features Grid */}
@@ -42,18 +55,19 @@ const WhyChooseUs = () => {
           {features.map((feature, index) => {
             const IconComponent = feature.icon;
             return (
-              <Card key={index} className="text-center bg-background border-0 shadow-sm">
-                <CardContent className="p-6">
-                  {/* Icon */}
-                  <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                    <IconComponent className="h-8 w-8 text-primary" />
-                  </div>
-                  
-                  {/* Content */}
-                  <h3 className="text-lg font-semibold mb-2 text-heading">{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
+              <div 
+                key={index} 
+                className="bg-card rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(33,185,242,0.15)]"
+              >
+                {/* Icon */}
+                <div className="h-12 w-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5">
+                  <IconComponent className="h-6 w-6 text-secondary" />
+                </div>
+                
+                {/* Content */}
+                <h3 className="text-lg font-bold mb-2 text-heading">{feature.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
+              </div>
             );
           })}
         </div>
