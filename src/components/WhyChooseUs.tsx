@@ -1,24 +1,30 @@
-import { ShieldCheck, Truck, Headset, UserCog, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { 
+  PremiumBuildIcon, 
+  CostEffectiveIcon, 
+  EasyServiceIcon, 
+  GlobalShippingIcon 
+} from "./icons/WhyChooseIcons";
 
 const WhyChooseUs = () => {
   const features = [
     {
-      icon: UserCog,
+      icon: PremiumBuildIcon,
       title: "Premium Build",
       description: "Built to last with medical grade materials and rigorous quality testing.",
     },
     {
-      icon: ShieldCheck,
+      icon: CostEffectiveIcon,
       title: "Cost Effective",
       description: "Built to last with medical grade materials and rigorous quality testing.",
     },
     {
-      icon: Headset,
+      icon: EasyServiceIcon,
       title: "Easy Service",
       description: "Built to last with medical grade materials and rigorous quality testing.",
     },
     {
-      icon: Truck,
+      icon: GlobalShippingIcon,
       title: "Global Shipping",
       description: "Built to last with medical grade materials and rigorous quality testing.",
     },
@@ -61,7 +67,7 @@ const WhyChooseUs = () => {
               >
                 {/* Icon */}
                 <div className="h-12 w-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5">
-                  <IconComponent className="h-6 w-6 text-secondary" />
+                  <IconComponent className="h-7 w-7 text-secondary" />
                 </div>
                 
                 {/* Content */}
