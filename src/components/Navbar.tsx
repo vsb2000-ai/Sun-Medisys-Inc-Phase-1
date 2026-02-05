@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo.png";
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = [{
@@ -21,9 +23,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2">
-            <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">SM</span>
-            </div>
+            <img src={logo} alt="Sun Medisys Logo" className="h-8 w-auto" />
             <span className="font-bold text-xl text-heading">Sun Medisys</span>
           </a>
 
@@ -36,7 +36,7 @@ const Navbar = () => {
 
           {/* CTA Button */}
           <div className="hidden md:block">
-            <Button asChild>
+            <Button asChild size="lg" className="rounded-full px-8">
               <a href="#inquiry">Inquiry Form</a>
             </Button>
           </div>
@@ -53,7 +53,7 @@ const Navbar = () => {
               {navItems.map(item => <a key={item.name} href={item.href} className="text-muted-foreground hover:text-heading transition-colors font-medium" onClick={() => setIsMenuOpen(false)}>
                   {item.name}
                 </a>)}
-              <Button asChild className="w-fit">
+              <Button asChild size="lg" className="rounded-full px-8 w-fit">
                 <a href="#inquiry" onClick={() => setIsMenuOpen(false)}>
                   Inquiry Form
                 </a>
