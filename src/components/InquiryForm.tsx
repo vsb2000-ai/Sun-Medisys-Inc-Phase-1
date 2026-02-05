@@ -25,14 +25,12 @@ import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters").max(100),
-  email: z.string().email("Invalid email address").max(255).optional().or(z.literal("")),
-  phone: z.string().max(20).optional().or(z.literal("")),
+  companyName: z.string().max(100).optional().or(z.literal("")),
+  email: z.string().email("Invalid email address").max(255),
   country: z.string().min(1, "Please select a country"),
-  productCategory: z.string().min(1, "Please select a product category"),
-  message: z.string().max(1000).optional(),
-}).refine((data) => data.email || data.phone, {
-  message: "Either email or phone number is required",
-  path: ["email"],
+  phone: z.string().min(1, "Phone number is required").max(20),
+  userType: z.string().min(1, "Please select an option"),
+  additionalDetails: z.string().max(1000).optional(),
 });
 
 type FormData = z.infer<typeof formSchema>;
@@ -43,13 +41,13 @@ const countries = [
   "South Africa", "Nigeria", "Kenya", "Other"
 ];
 
-const productCategories = [
-  "TENS Therapy Equipment",
-  "Ultrasound Therapy Equipment",
-  "LASER Therapy Equipment",
-  "Interferential Therapy (IFT)",
-  "Special Therapy Equipment",
-  "Multiple Products / Other"
+const userTypes = [
+  "Medical Equipment Distributor",
+  "Clinic / Hospital Owner",
+  "Healthcare Professional",
+  "Physiotherapy Center",
+  "Rehabilitation Center",
+  "Other"
 ];
 
 const InquiryForm = () => {
@@ -60,17 +58,17 @@ const InquiryForm = () => {
     resolver: zodResolver(formSchema),
     defaultValues: {
       fullName: "",
+      companyName: "",
       email: "",
-      phone: "",
       country: "",
-      productCategory: "",
-      message: "",
+      phone: "",
+      userType: "",
+      additionalDetails: "",
     },
   });
 
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    // Simulate form submission
     await new Promise((resolve) => setTimeout(resolve, 1000));
     
     toast({
@@ -85,113 +83,83 @@ const InquiryForm = () => {
   return (
     <section id="inquiry" className="py-16 md:py-24 bg-muted">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left Content */}
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Get a Custom Quote</h2>
-            <p className="text-muted-foreground mb-8 max-w-md">
-              Fill in your details and our team will reach out with personalized 
-              pricing and product information tailored to your needs.
-            </p>
-
-            {/* Contact Methods */}
-            <div className="space-y-4">
-              <a
-                href="tel:+919876543210"
-                className="flex items-center gap-3 text-muted-foreground hover:text-heading transition-colors"
-              >
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Phone className="h-5 w-5 text-primary" />
-                </div>
-                <span>+91 98765 43210</span>
-              </a>
-              
-              <a
-                href="mailto:info@sunmedisys.com"
-                className="flex items-center gap-3 text-muted-foreground hover:text-heading transition-colors"
-              >
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <Mail className="h-5 w-5 text-primary" />
-                </div>
-                <span>info@sunmedisys.com</span>
-              </a>
-              
-              <a
-                href="https://wa.me/919876543210"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 text-muted-foreground hover:text-heading transition-colors"
-              >
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                  <MessageCircle className="h-5 w-5 text-primary" />
-                </div>
-                <span>WhatsApp Us</span>
-              </a>
+        <div className="max-w-3xl mx-auto">
+          {/* Main Form Card */}
+          <div className="bg-background rounded-2xl p-8 md:p-12 shadow-sm border border-border/50">
+            {/* Header */}
+            <div className="text-center mb-10">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-6">
+                <Mail className="w-7 h-7 text-primary" />
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-heading mb-3">
+                Get a Custom Quote
+              </h2>
+              <p className="text-muted-foreground max-w-lg mx-auto">
+                Are you a distributor or a clinic owner? Fill out the form below for our B2B catalog and bulk pricing
+              </p>
             </div>
-          </div>
 
-          {/* Form */}
-          <div className="bg-background rounded-2xl p-6 md:p-8 shadow-sm">
+            {/* Form */}
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
-                {/* Full Name */}
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                {/* Full Name & Company Row */}
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <FormField
+                    control={form.control}
+                    name="fullName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Full Name*</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Dr. John Doe" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="companyName"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Company / Clinic Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Alive Wellness Clinic" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Work Email */}
                 <FormField
                   control={form.control}
-                  name="fullName"
+                  name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name *</FormLabel>
+                      <FormLabel>Work Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter your full name" {...field} />
+                        <Input type="email" placeholder="john@clinic.com" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
 
-                {/* Email & Phone Row */}
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                          <Input type="email" placeholder="your@email.com" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Phone / WhatsApp</FormLabel>
-                        <FormControl>
-                          <Input type="tel" placeholder="+91 98765 43210" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-
-                {/* Country & Product Row */}
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* Country & Phone Row */}
+                <div className="grid sm:grid-cols-2 gap-5">
                   <FormField
                     control={form.control}
                     name="country"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Country *</FormLabel>
+                        <FormLabel>Country*</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
                             <SelectTrigger>
-                              <SelectValue placeholder="Select country" />
+                              <SelectValue placeholder="Select a country" />
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
@@ -209,41 +177,56 @@ const InquiryForm = () => {
 
                   <FormField
                     control={form.control}
-                    name="productCategory"
+                    name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Product Category *</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Select category" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            {productCategories.map((category) => (
-                              <SelectItem key={category} value={category}>
-                                {category}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
+                        <FormLabel>Phone Number / Whatsapp Number*</FormLabel>
+                        <FormControl>
+                          <Input type="tel" placeholder="+91 98765 43211" {...field} />
+                        </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
                 </div>
 
-                {/* Message */}
+                {/* User Type */}
                 <FormField
                   control={form.control}
-                  name="message"
+                  name="userType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Message (Optional)</FormLabel>
+                      <FormLabel>I am a...</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select an option" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {userTypes.map((type) => (
+                            <SelectItem key={type} value={type}>
+                              {type}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Additional Details */}
+                <FormField
+                  control={form.control}
+                  name="additionalDetails"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Additional Details</FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Tell us about your requirements..."
-                          className="min-h-[100px]"
+                          className="min-h-[100px] resize-none"
                           {...field}
                         />
                       </FormControl>
@@ -257,11 +240,43 @@ const InquiryForm = () => {
                   {isSubmitting ? "Submitting..." : "Request Callback"}
                 </Button>
 
-                <p className="text-xs text-muted-foreground text-center">
-                  We respect your privacy. Your information will never be shared.
+                <p className="text-sm text-muted-foreground text-center">
+                  By submitting this form you are agreeing to our{" "}
+                  <a href="#" className="text-primary hover:underline">privacy policy</a>
                 </p>
               </form>
             </Form>
+          </div>
+
+          {/* Contact Bar */}
+          <div className="mt-6 bg-primary/5 rounded-xl py-4 px-6">
+            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
+              <a
+                href="tel:+919811567982"
+                className="flex items-center gap-2 text-muted-foreground hover:text-heading transition-colors text-sm"
+              >
+                <Phone className="h-4 w-4" />
+                <span>+91 9811567982</span>
+              </a>
+              
+              <a
+                href="mailto:inquiry@sunmedisys.com"
+                className="flex items-center gap-2 text-muted-foreground hover:text-heading transition-colors text-sm"
+              >
+                <Mail className="h-4 w-4" />
+                <span>inquiry@sunmedisys.com</span>
+              </a>
+              
+              <a
+                href="https://wa.me/919811567982"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-muted-foreground hover:text-heading transition-colors text-sm"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>+91 9811567982</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
