@@ -1,6 +1,6 @@
 import { ArrowRight, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroProduct from "@/assets/hero-product.png";
+import heroProduct from "@/assets/hero-product.jpg";
 
 const HeroSection = () => {
   const stats = [
