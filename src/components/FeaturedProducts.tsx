@@ -35,7 +35,7 @@ const FeaturedProducts = () => {
           {products.map((product, index) => (
             <div 
               key={index} 
-              className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
+              className="group bg-[#D9F5FF] border border-[#efefef] rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
             >
               {/* Product Image Container */}
               <div className="bg-secondary/10 rounded-t-2xl h-64 flex items-center justify-center overflow-hidden">

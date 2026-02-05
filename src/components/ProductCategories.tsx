@@ -68,7 +68,7 @@ interface CategoryCardProps {
 
 const CategoryCard = ({ category }: CategoryCardProps) => {
   return (
-    <div className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
+    <div className="group bg-[#D9F5FF] border border-[#efefef] rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
       {/* Category Image Container */}
       <div className="bg-secondary/10 rounded-t-2xl h-64 flex items-center justify-center overflow-hidden">
         <span className="text-7xl transform transition-transform duration-500 ease-out group-hover:scale-110">
