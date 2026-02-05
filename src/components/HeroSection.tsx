@@ -1,17 +1,21 @@
 import { ArrowRight, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroProduct from "@/assets/hero-product.jpg";
-
 const HeroSection = () => {
-  const stats = [
-    { value: "10K+", label: "UNITS SOLD" },
-    { value: "15+", label: "YEARS EXP." },
-    { value: "2 Year", label: "WARRANTY" },
-    { value: "ISO, CE", label: "CERTIFICATES" },
-  ];
-
-  return (
-    <section className="py-12 md:py-20 bg-[#f5f5f5]">
+  const stats = [{
+    value: "10K+",
+    label: "UNITS SOLD"
+  }, {
+    value: "15+",
+    label: "YEARS EXP."
+  }, {
+    value: "2 Year",
+    label: "WARRANTY"
+  }, {
+    value: "ISO, CE",
+    label: "CERTIFICATES"
+  }];
+  return <section className="py-12 md:py-20 bg-[#f5f5f5]">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
@@ -54,15 +58,11 @@ const HeroSection = () => {
           {/* Right Content - Product Image */}
           <div className="relative">
             <div className="rounded-3xl overflow-hidden">
-              <img
-                src={heroProduct}
-                alt="Advanced Laser Therapy Unit - Sun Medisys"
-                className="w-full h-auto object-cover"
-              />
+              <img src={heroProduct} alt="Advanced Laser Therapy Unit - Sun Medisys" className="w-full h-auto object-cover" />
             </div>
 
             {/* Floating Card */}
-            <div className="absolute bottom-6 right-6 bg-background rounded-xl shadow-lg p-4 flex items-center gap-3 border border-border max-w-[280px]">
+            <div className="absolute bottom-6 right-6 bg-background rounded-xl shadow-lg p-4 gap-3 border border-border max-w-[280px] items-center justify-start flex flex-row py-[12px]">
               <div className="h-10 w-10 rounded-full bg-secondary/10 flex items-center justify-center shrink-0">
                 <TrendingUp className="h-5 w-5 text-secondary" />
               </div>
@@ -76,16 +76,12 @@ const HeroSection = () => {
 
         {/* Stats Bar */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 py-8 border-t border-border">
-          {stats.map((stat, index) => (
-            <div key={index} className="text-left">
+          {stats.map((stat, index) => <div key={index} className="text-left">
               <div className="text-2xl md:text-3xl font-extrabold text-heading">{stat.value}</div>
               <div className="text-xs text-muted-foreground mt-1 tracking-wide">{stat.label}</div>
-            </div>
-          ))}
+            </div>)}
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default HeroSection;
