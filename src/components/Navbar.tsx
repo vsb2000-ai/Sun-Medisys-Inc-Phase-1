@@ -16,7 +16,7 @@ const Navbar = () => {
     name: "Contact Us",
     href: "#contact"
   }];
-  return <nav className="bg-background py-4">
+  return <nav className="bg-background py-[10px]">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
