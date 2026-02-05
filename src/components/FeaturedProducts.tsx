@@ -1,26 +1,19 @@
 import { ArrowRight } from "lucide-react";
-
 const FeaturedProducts = () => {
-  const products = [
-    {
-      name: "448K TECAR Therapy Unit",
-      description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-      image: "⚡",
-    },
-    {
-      name: "1 MHz Ultrasound Therapy Unit",
-      description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-      image: "🔊",
-    },
-    {
-      name: "Dual Probe LASER Therapy Unit",
-      description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-      image: "💡",
-    },
-  ];
-
-  return (
-    <section id="products" className="py-16 md:py-24 bg-background">
+  const products = [{
+    name: "448K TECAR Therapy Unit",
+    description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
+    image: "⚡"
+  }, {
+    name: "1 MHz Ultrasound Therapy Unit",
+    description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
+    image: "🔊"
+  }, {
+    name: "Dual Probe LASER Therapy Unit",
+    description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
+    image: "💡"
+  }];
+  return <section id="products" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -32,42 +25,32 @@ const FeaturedProducts = () => {
 
         {/* Product Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product, index) => (
-            <div 
-              key={index} 
-              className="group bg-[#D9F5FF] border border-[#efefef] rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer"
-            >
+          {products.map((product, index) => <div key={index} className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
               {/* Product Image Container */}
-              <div className="bg-secondary/10 rounded-t-2xl h-64 flex items-center justify-center overflow-hidden">
+              <div className="rounded-t-2xl h-64 flex items-center justify-center overflow-hidden bg-secondary-foreground">
                 <span className="text-7xl transform transition-transform duration-500 ease-out group-hover:scale-110">
                   {product.image}
                 </span>
               </div>
               
               {/* Product Info */}
-              <div className="p-6">
+              <div className="p-6 bg-[#f2fdfc]">
                 <h3 className="text-xl font-bold mb-2 text-heading">{product.name}</h3>
                 <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
                   {product.description}
                 </p>
                 
                 {/* Link with smooth animation on card hover */}
-                <a
-                  href="#"
-                  className="inline-flex items-center text-secondary font-medium text-sm"
-                >
+                <a href="#" className="inline-flex items-center text-secondary font-medium text-sm">
                   <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-secondary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
                     View Product
                   </span>
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </div>
-            </div>
-          ))}
+            </div>)}
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default FeaturedProducts;
