@@ -76,7 +76,7 @@ const HeroSection = () => {
 
         {/* Stats Bar */}
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 py-8 border-t border-border">
-          {stats.map((stat, index) => <div key={index} className="text-left">
+          {stats.map((stat, index) => <div key={index} className="text-center">
               <div className="text-2xl md:text-3xl font-extrabold text-heading">{stat.value}</div>
               <div className="text-xs text-muted-foreground mt-1 tracking-wide">{stat.label}</div>
             </div>)}
