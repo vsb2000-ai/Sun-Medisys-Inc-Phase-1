@@ -83,7 +83,7 @@ const InquiryForm = () => {
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
             {/* Company Info Column */}
             <div className="lg:col-span-2 bg-primary rounded-2xl p-8 text-primary-foreground">
-              <h3 className="text-xl font-semibold mb-6 text-white">Contact Information</h3>
+              <h3 className="text-xl font-semibold mb-6 text-primary-foreground">Contact Information</h3>
               <p className="text-primary-foreground/80 mb-8 text-sm">
                 Reach out to us directly or fill the form and we'll get back to you promptly.
               </p>
