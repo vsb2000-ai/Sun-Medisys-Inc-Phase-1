@@ -9,7 +9,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-
 const formSchema = z.object({
   fullName: z.string().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Invalid email address").max(255).optional().or(z.literal("")),
@@ -18,36 +17,34 @@ const formSchema = z.object({
   productOfInterest: z.string().optional(),
   additionalDetails: z.string().max(1000).optional()
 });
-
 type FormData = z.infer<typeof formSchema>;
-
-const countries = [
-  "India", "United States", "United Kingdom", "Canada", "Australia", 
-  "Germany", "France", "UAE", "Saudi Arabia", "Singapore", 
-  "Malaysia", "South Africa", "Nigeria", "Kenya", "Other"
-];
-
-const products = [
-  "Physiotherapy Equipment",
-  "Rehabilitation Devices", 
-  "Diagnostic Equipment",
-  "Therapy Machines",
-  "Medical Furniture",
-  "Fitness Equipment",
-  "Other"
-];
-
-const companyInfo = [
-  { icon: MapPin, label: "Address", value: "New Delhi, India" },
-  { icon: Mail, label: "Email", value: "query@sunmedisys.com", href: "mailto:query@sunmedisys.com" },
-  { icon: MessageCircle, label: "WhatsApp", value: "+91 9811567982", href: "https://wa.me/919811567982" },
-  { icon: Phone, label: "Phone", value: "+91 9354797576", href: "tel:+919354797576" },
-];
-
+const countries = ["India", "United States", "United Kingdom", "Canada", "Australia", "Germany", "France", "UAE", "Saudi Arabia", "Singapore", "Malaysia", "South Africa", "Nigeria", "Kenya", "Other"];
+const products = ["Physiotherapy Equipment", "Rehabilitation Devices", "Diagnostic Equipment", "Therapy Machines", "Medical Furniture", "Fitness Equipment", "Other"];
+const companyInfo = [{
+  icon: MapPin,
+  label: "Address",
+  value: "New Delhi, India"
+}, {
+  icon: Mail,
+  label: "Email",
+  value: "query@sunmedisys.com",
+  href: "mailto:query@sunmedisys.com"
+}, {
+  icon: MessageCircle,
+  label: "WhatsApp",
+  value: "+91 9811567982",
+  href: "https://wa.me/919811567982"
+}, {
+  icon: Phone,
+  label: "Phone",
+  value: "+91 9354797576",
+  href: "tel:+919354797576"
+}];
 const InquiryForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -59,7 +56,6 @@ const InquiryForm = () => {
       additionalDetails: ""
     }
   });
-
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
@@ -70,9 +66,7 @@ const InquiryForm = () => {
     form.reset();
     setIsSubmitting(false);
   };
-
-  return (
-    <section id="inquiry" className="py-16 md:py-24 bg-muted">
+  return <section id="inquiry" className="py-16 md:py-24 bg-muted">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
@@ -89,34 +83,23 @@ const InquiryForm = () => {
           <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
             {/* Company Info Column */}
             <div className="lg:col-span-2 bg-primary rounded-2xl p-8 text-primary-foreground">
-              <h3 className="text-xl font-semibold mb-6">Contact Information</h3>
+              <h3 className="text-xl font-semibold mb-6 text-white">Contact Information</h3>
               <p className="text-primary-foreground/80 mb-8 text-sm">
                 Reach out to us directly or fill the form and we'll get back to you promptly.
               </p>
 
               <div className="space-y-6">
-                {companyInfo.map((item, index) => (
-                  <div key={index} className="flex items-start gap-4">
+                {companyInfo.map((item, index) => <div key={index} className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center flex-shrink-0">
                       <item.icon className="w-5 h-5" />
                     </div>
                     <div>
                       <p className="text-sm text-primary-foreground/70">{item.label}</p>
-                      {item.href ? (
-                        <a 
-                          href={item.href} 
-                          target={item.href.startsWith("http") ? "_blank" : undefined}
-                          rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                          className="font-medium hover:underline"
-                        >
+                      {item.href ? <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined} className="font-medium hover:underline">
                           {item.value}
-                        </a>
-                      ) : (
-                        <p className="font-medium">{item.value}</p>
-                      )}
+                        </a> : <p className="font-medium">{item.value}</p>}
                     </div>
-                  </div>
-                ))}
+                  </div>)}
               </div>
 
               {/* Decorative Element */}
@@ -134,42 +117,32 @@ const InquiryForm = () => {
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
                   {/* Full Name & Email Row */}
                   <div className="grid sm:grid-cols-2 gap-5">
-                    <FormField
-                      control={form.control}
-                      name="fullName"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="fullName" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Full Name <span className="text-destructive">*</span></FormLabel>
                           <FormControl>
                             <Input placeholder="John Doe" {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="email" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Work Email</FormLabel>
                           <FormControl>
                             <Input type="email" placeholder="john@company.com" {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
                   </div>
 
                   {/* Country & Phone Row */}
                   <div className="grid sm:grid-cols-2 gap-5">
-                    <FormField
-                      control={form.control}
-                      name="country"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="country" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Country <span className="text-destructive">*</span></FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
@@ -178,39 +151,29 @@ const InquiryForm = () => {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              {countries.map((country) => (
-                                <SelectItem key={country} value={country}>
+                              {countries.map(country => <SelectItem key={country} value={country}>
                                   {country}
-                                </SelectItem>
-                              ))}
+                                </SelectItem>)}
                             </SelectContent>
                           </Select>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
 
-                    <FormField
-                      control={form.control}
-                      name="phone"
-                      render={({ field }) => (
-                        <FormItem>
+                    <FormField control={form.control} name="phone" render={({
+                    field
+                  }) => <FormItem>
                           <FormLabel>Phone / WhatsApp <span className="text-destructive">*</span></FormLabel>
                           <FormControl>
                             <Input type="tel" placeholder="+91 98765 43210" {...field} />
                           </FormControl>
                           <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                        </FormItem>} />
                   </div>
 
                   {/* Product of Interest */}
-                  <FormField
-                    control={form.control}
-                    name="productOfInterest"
-                    render={({ field }) => (
-                      <FormItem>
+                  <FormField control={form.control} name="productOfInterest" render={({
+                  field
+                }) => <FormItem>
                         <FormLabel>Product of Interest</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
@@ -219,44 +182,27 @@ const InquiryForm = () => {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            {products.map((product) => (
-                              <SelectItem key={product} value={product}>
+                            {products.map(product => <SelectItem key={product} value={product}>
                                 {product}
-                              </SelectItem>
-                            ))}
+                              </SelectItem>)}
                           </SelectContent>
                         </Select>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
 
                   {/* Additional Details */}
-                  <FormField
-                    control={form.control}
-                    name="additionalDetails"
-                    render={({ field }) => (
-                      <FormItem>
+                  <FormField control={form.control} name="additionalDetails" render={({
+                  field
+                }) => <FormItem>
                         <FormLabel>Additional Details</FormLabel>
                         <FormControl>
-                          <Textarea 
-                            placeholder="Tell us about your requirements, quantity needed, or any specific questions..."
-                            className="min-h-[100px] resize-none"
-                            {...field}
-                          />
+                          <Textarea placeholder="Tell us about your requirements, quantity needed, or any specific questions..." className="min-h-[100px] resize-none" {...field} />
                         </FormControl>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
 
                   {/* Submit Button */}
-                  <Button 
-                    type="submit" 
-                    size="lg" 
-                    className="w-full rounded-full"
-                    disabled={isSubmitting}
-                  >
+                  <Button type="submit" size="lg" className="w-full rounded-full" disabled={isSubmitting}>
                     {isSubmitting ? "Submitting..." : "Request Quote"}
                   </Button>
 
@@ -270,8 +216,6 @@ const InquiryForm = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default InquiryForm;
