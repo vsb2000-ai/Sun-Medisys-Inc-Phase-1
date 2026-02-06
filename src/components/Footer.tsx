@@ -1,80 +1,83 @@
-import { Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import logoImg from "@/assets/logo.png";
+import whatsappIcon from "@/assets/icons/whatsapp.svg";
+import indiamartIcon from "@/assets/icons/indiamart.png";
+import googleMapsIcon from "@/assets/icons/google-maps.png";
 
 const Footer = () => {
   const productLinks = [
-    "TENS Therapy",
-    "Ultrasound Therapy",
-    "LASER Therapy",
-    "Interferential Therapy",
-    "Special Equipment",
+    "UltraPro100: Ultrasound",
+    "SuperPro Series",
+    "UltraTECAR",
+    "CombiPro3000",
+    "TheraBeam Pro",
   ];
 
-  const quickLinks = [
-    "Home",
-    "Products",
-    "About Us",
-    "Contact Us",
+  const resourceLinks = [
+    "Product Manuals",
+    "Product Marketing Materials",
+    "Become a Distributor",
   ];
 
   const companyLinks = [
-    "About Company",
-    "Our Team",
-    "Careers",
+    "About Us",
+    "Contact us",
+    "Inquiry Form",
     "Blog",
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Instagram, href: "#", label: "Instagram" },
+    { icon: whatsappIcon, href: "https://wa.me/919811567982", label: "WhatsApp" },
+    { icon: indiamartIcon, href: "https://www.indiamart.com", label: "IndiaMart" },
+    { icon: googleMapsIcon, href: "https://maps.google.com", label: "Google Maps" },
   ];
 
   return (
-    <footer id="contact" className="bg-heading text-white">
+    <footer id="contact" className="bg-background text-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Company Info */}
-          <div className="col-span-2 md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">SM</span>
-              </div>
-              <span className="font-bold text-xl">Sun Medisys</span>
+          <div>
+            <div className="flex items-center gap-2 mb-5">
+              <img src={logoImg} alt="Sun Medisys logo" className="h-9 w-auto" />
+              <span className="font-bold text-xl text-heading">Sun Medisys Inc</span>
             </div>
-            <p className="text-white/70 text-sm mb-4 max-w-xs">
-              Leading manufacturer of advanced physiotherapy equipment, 
-              empowering healthcare professionals worldwide.
+            <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-xs">
+              Looking to upgrade your clinic? Fill out the form
+              and our sales team will get back to you within 24
+              hours with a personalized proposal
             </p>
-            
+
             {/* Social Icons */}
-            <div className="flex gap-3">
-              {socialLinks.map((social) => {
-                const IconComponent = social.icon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    className="h-9 w-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
-                    aria-label={social.label}
-                  >
-                    <IconComponent className="h-4 w-4" />
-                  </a>
-                );
-              })}
+            <div className="flex items-center gap-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-9 w-9 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity"
+                  aria-label={social.label}
+                >
+                  <img
+                    src={social.icon}
+                    alt={social.label}
+                    className="h-7 w-7 object-contain"
+                  />
+                </a>
+              ))}
             </div>
           </div>
 
           {/* Products */}
           <div>
-            <h4 className="font-semibold mb-4">Products</h4>
-            <ul className="space-y-2">
+            <h4 className="font-semibold text-heading mb-4">Products</h4>
+            <ul className="space-y-3">
               {productLinks.map((link) => (
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link}
                   </a>
@@ -83,15 +86,15 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Quick Links */}
+          {/* Resources */}
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
+            <h4 className="font-semibold text-heading mb-4">Resources</h4>
+            <ul className="space-y-3">
+              {resourceLinks.map((link) => (
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link}
                   </a>
@@ -102,13 +105,13 @@ const Footer = () => {
 
           {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
-            <ul className="space-y-2">
+            <h4 className="font-semibold text-heading mb-4">Company</h4>
+            <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link}>
                   <a
                     href="#"
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {link}
                   </a>
@@ -119,19 +122,19 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-white/60">
-            © {new Date().getFullYear()} Sun Medisys Inc. All rights reserved.
+        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Sun Medisys Inc. All rights reserved
           </p>
           <div className="flex gap-6">
-            <a href="#" className="text-sm text-white/60 hover:text-white transition-colors">
+            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Sitemap
+            </a>
+            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Privacy Policy
             </a>
-            <a href="#" className="text-sm text-white/60 hover:text-white transition-colors">
-              Terms of Use
-            </a>
-            <a href="#" className="text-sm text-white/60 hover:text-white transition-colors">
-              Sitemap
+            <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Terms of Service
             </a>
           </div>
         </div>
