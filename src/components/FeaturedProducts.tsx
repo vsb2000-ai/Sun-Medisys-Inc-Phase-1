@@ -29,7 +29,7 @@ const FeaturedProducts = () => {
 
         {/* Product Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product, index) => <div key={index} className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
+          {products.map((product, index) => <div key={index} className="group bg-card rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
               {/* Product Image Container */}
               <div className="rounded-t-2xl overflow-hidden bg-secondary-foreground">
                 <img
