@@ -35,9 +35,9 @@ const Footer = () => {
     <footer id="contact" className="bg-background text-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
         {/* Main Footer Grid */}
-        <div className="flex flex-col sm:flex-row flex-wrap lg:flex-nowrap gap-8 lg:gap-0 lg:justify-between mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Company Info */}
-          <div className="max-w-xs shrink-0">
+          <div>
             <div className="flex items-center gap-2 mb-5">
               <img src={logoImg} alt="Sun Medisys logo" className="h-9 w-auto" />
               <span className="font-bold text-xl text-heading">Sun Medisys Inc</span>
