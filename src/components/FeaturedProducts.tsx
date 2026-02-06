@@ -31,11 +31,11 @@ const FeaturedProducts = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product, index) => <div key={index} className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
               {/* Product Image Container */}
-              <div className="rounded-t-2xl h-64 flex items-center justify-center overflow-hidden bg-secondary-foreground p-4">
+              <div className="rounded-t-2xl overflow-hidden bg-secondary-foreground">
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="h-full w-full object-contain transform transition-transform duration-500 ease-out group-hover:scale-110"
+                  className="w-full h-auto object-cover transform transition-transform duration-500 ease-out group-hover:scale-110"
                 />
               </div>
               
