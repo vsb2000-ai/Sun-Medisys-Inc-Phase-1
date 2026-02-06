@@ -1,17 +1,21 @@
 import { ArrowRight } from "lucide-react";
+import ultrasoundImg from "@/assets/products/ultrasound-therapy.webp";
+import tecarImg from "@/assets/products/tecar-therapy.webp";
+import laserImg from "@/assets/products/laser-therapy.webp";
+
 const FeaturedProducts = () => {
   const products = [{
     name: "448K TECAR Therapy Unit",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: "⚡"
+    image: tecarImg
   }, {
     name: "1 MHz Ultrasound Therapy Unit",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: "🔊"
+    image: ultrasoundImg
   }, {
     name: "Dual Probe LASER Therapy Unit",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: "💡"
+    image: laserImg
   }];
   return <section id="products" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
@@ -27,10 +31,12 @@ const FeaturedProducts = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map((product, index) => <div key={index} className="group bg-card rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
               {/* Product Image Container */}
-              <div className="rounded-t-2xl h-64 flex items-center justify-center overflow-hidden bg-secondary-foreground">
-                <span className="text-7xl transform transition-transform duration-500 ease-out group-hover:scale-110">
-                  {product.image}
-                </span>
+              <div className="rounded-t-2xl h-64 flex items-center justify-center overflow-hidden bg-secondary-foreground p-4">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="h-full w-full object-contain transform transition-transform duration-500 ease-out group-hover:scale-110"
+                />
               </div>
               
               {/* Product Info */}
