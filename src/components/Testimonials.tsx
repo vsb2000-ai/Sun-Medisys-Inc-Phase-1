@@ -1,39 +1,28 @@
 import { ChevronLeft, ChevronRight, User } from "lucide-react";
 import { useState } from "react";
-
-const testimonials = [
-  {
-    quote: "Sun Medisys Inc's equipment has completely transformed our rehabilitation center. The build quality of the tables is exceptional and our patients love the comfort. Their support team was instrumental during our clinic's expansion.",
-    author: "Dr. Sarah Jenkins",
-    role: "Head Physiotherapist, Apex Sport Rehab",
-  },
-  {
-    quote: "Working with Sun Medisys has improved our operational efficiency in ways we didn't expect. The equipment is intuitive, the quality feels premium, and the support team responds quickly whenever we need assistance.",
-    author: "Dr. Michael Chen",
-    role: "Clinical Director, Wellness Medical Center",
-  },
-  {
-    quote: "The durability and precision of Sun Medisys products have exceeded our expectations. Our patients consistently comment on the comfort and quality of the equipment.",
-    author: "Dr. Emily Roberts",
-    role: "Owner, Premier Physical Therapy",
-  },
-];
-
+const testimonials = [{
+  quote: "Sun Medisys Inc's equipment has completely transformed our rehabilitation center. The build quality of the tables is exceptional and our patients love the comfort. Their support team was instrumental during our clinic's expansion.",
+  author: "Dr. Sarah Jenkins",
+  role: "Head Physiotherapist, Apex Sport Rehab"
+}, {
+  quote: "Working with Sun Medisys has improved our operational efficiency in ways we didn't expect. The equipment is intuitive, the quality feels premium, and the support team responds quickly whenever we need assistance.",
+  author: "Dr. Michael Chen",
+  role: "Clinical Director, Wellness Medical Center"
+}, {
+  quote: "The durability and precision of Sun Medisys products have exceeded our expectations. Our patients consistently comment on the comfort and quality of the equipment.",
+  author: "Dr. Emily Roberts",
+  role: "Owner, Premier Physical Therapy"
+}];
 const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-
   const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+    setCurrentIndex(prev => prev === 0 ? testimonials.length - 1 : prev - 1);
   };
-
   const handleNext = () => {
-    setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
+    setCurrentIndex(prev => prev === testimonials.length - 1 ? 0 : prev + 1);
   };
-
   const current = testimonials[currentIndex];
-
-  return (
-    <section className="py-16 md:py-24 bg-muted">
+  return <section className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Side - Header */}
@@ -54,10 +43,10 @@ const Testimonials = () => {
           </div>
 
           {/* Right Side - Testimonial Card */}
-          <div className="bg-background rounded-2xl p-8 md:p-10 shadow-sm">
+          <div className="bg-background rounded-2xl p-8 md:p-10 shadow-md">
             {/* Quote Icon */}
             <div className="mb-6">
-              <span className="text-6xl font-serif text-muted-foreground/20 leading-none">"</span>
+              <span className="text-6xl font-serif leading-none text-secondary">"</span>
             </div>
 
             {/* Testimonial Text */}
@@ -80,18 +69,10 @@ const Testimonials = () => {
 
               {/* Navigation Arrows */}
               <div className="flex items-center gap-2">
-                <button
-                  onClick={handlePrev}
-                  className="h-10 w-10 rounded-full border border-border bg-background flex items-center justify-center text-muted-foreground hover:text-heading hover:border-primary transition-colors"
-                  aria-label="Previous testimonial"
-                >
+                <button onClick={handlePrev} className="h-10 w-10 rounded-full border border-border bg-background flex items-center justify-center text-muted-foreground hover:text-heading hover:border-primary transition-colors" aria-label="Previous testimonial">
                   <ChevronLeft className="h-5 w-5" />
                 </button>
-                <button
-                  onClick={handleNext}
-                  className="h-10 w-10 rounded-full bg-secondary text-white flex items-center justify-center hover:bg-secondary/90 transition-colors"
-                  aria-label="Next testimonial"
-                >
+                <button onClick={handleNext} className="h-10 w-10 rounded-full bg-secondary text-white flex items-center justify-center hover:bg-secondary/90 transition-colors" aria-label="Next testimonial">
                   <ChevronRight className="h-5 w-5" />
                 </button>
               </div>
@@ -99,8 +80,6 @@ const Testimonials = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Testimonials;
