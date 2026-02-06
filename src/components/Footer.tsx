@@ -20,7 +20,7 @@ const Footer = () => {
     <footer id="contact" className="bg-background text-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-40 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-24 mb-12">
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-2 mb-5">
