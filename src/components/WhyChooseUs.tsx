@@ -44,7 +44,7 @@ const WhyChooseUs = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, index) => {
           const IconComponent = feature.icon;
-          return <div key={index} className="bg-card rounded-2xl p-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(33,185,242,0.15)]">
+          return <div key={index} className="bg-card rounded-2xl p-6 transition-all duration-300 shadow-md">
                 {/* Icon */}
                 <div className="h-12 w-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5">
                   <IconComponent className="h-7 w-7 text-secondary" />
