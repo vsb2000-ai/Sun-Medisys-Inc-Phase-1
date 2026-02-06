@@ -4,26 +4,11 @@ import indiamartIcon from "@/assets/icons/indiamart.png";
 import googleMapsIcon from "@/assets/icons/google-maps.png";
 
 const Footer = () => {
-  const productLinks = [
-    "UltraPro100: Ultrasound",
-    "SuperPro Series",
-    "UltraTECAR",
-    "CombiPro3000",
-    "TheraBeam Pro",
-  ];
+  const productLinks = ["UltraPro100: Ultrasound", "SuperPro Series", "UltraTECAR", "CombiPro3000", "TheraBeam Pro"];
 
-  const resourceLinks = [
-    "Product Manuals",
-    "Product Marketing Materials",
-    "Become a Distributor",
-  ];
+  const resourceLinks = ["Product Manuals", "Product Marketing Materials", "Become a Distributor"];
 
-  const companyLinks = [
-    "About Us",
-    "Contact us",
-    "Inquiry Form",
-    "Blog",
-  ];
+  const companyLinks = ["About Us", "Contact us", "Inquiry Form", "Blog"];
 
   const socialLinks = [
     { icon: whatsappIcon, href: "https://wa.me/919811567982", label: "WhatsApp" },
@@ -35,7 +20,7 @@ const Footer = () => {
     <footer id="contact" className="bg-background text-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16">
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-20 mb-12">
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-2 mb-5">
@@ -43,9 +28,8 @@ const Footer = () => {
               <span className="font-bold text-xl text-heading">Sun Medisys Inc</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-xs">
-              Looking to upgrade your clinic? Fill out the form
-              and our sales team will get back to you within 24
-              hours with a personalized proposal
+              Looking to upgrade your clinic? Fill out the form and our sales team will get back to you within 24 hours
+              with a personalized proposal
             </p>
 
             {/* Social Icons */}
@@ -59,11 +43,7 @@ const Footer = () => {
                   className="h-9 w-9 rounded-full flex items-center justify-center hover:opacity-80 transition-opacity"
                   aria-label={social.label}
                 >
-                  <img
-                    src={social.icon}
-                    alt={social.label}
-                    className="h-7 w-7 object-contain"
-                  />
+                  <img src={social.icon} alt={social.label} className="h-7 w-7 object-contain" />
                 </a>
               ))}
             </div>
@@ -75,10 +55,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {productLinks.map((link) => (
                 <li key={link}>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
+                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     {link}
                   </a>
                 </li>
@@ -92,10 +69,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {resourceLinks.map((link) => (
                 <li key={link}>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
+                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     {link}
                   </a>
                 </li>
@@ -109,10 +83,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {companyLinks.map((link) => (
                 <li key={link}>
-                  <a
-                    href="#"
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
+                  <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                     {link}
                   </a>
                 </li>
