@@ -16,7 +16,7 @@ const TeamCTA = () => {
         <div className="flex flex-wrap justify-center gap-4">
           <Button
             size="lg"
-            className="rounded-full px-8 bg-background text-primary hover:bg-background/90"
+            className="rounded-full px-8 bg-heading text-white hover:bg-heading/90 shadow-lg shadow-heading/25"
             asChild
           >
             <Link to="/contact">
@@ -26,7 +26,8 @@ const TeamCTA = () => {
           </Button>
           <Button
             size="lg"
-            className="rounded-full px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+            variant="outline"
+            className="rounded-full px-8 border-2 border-primary-foreground/40 text-primary-foreground bg-transparent hover:bg-primary-foreground/10"
             asChild
           >
             <Link to="/contact#inquiry">Request a Quote</Link>
