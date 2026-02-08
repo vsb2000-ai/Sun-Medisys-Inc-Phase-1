@@ -22,14 +22,9 @@ const AboutHero = () => {
               <span className="text-primary italic">Modern Healthcare</span>
             </h1>
 
-            <div className="space-y-4">
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Sun Medisys Inc. is a leading manufacturer of advanced physiotherapy and rehabilitation equipment, engineered to meet the evolving demands of modern clinical practice. Our devices are built with medical-grade components and undergo rigorous testing to ensure consistent therapeutic outcomes — empowering clinicians to deliver faster recovery and better patient results.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                What sets us apart is our commitment to making high-performance medical technology accessible. By streamlining our manufacturing processes and maintaining direct distribution channels, we offer equipment that matches — and often exceeds — the performance of international brands, at a significantly better price point. From electrotherapy units to laser systems, every product is designed for durability, precision, and ease of use.
-              </p>
-            </div>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Sun Medisys Inc. manufactures advanced physiotherapy and rehabilitation equipment, built with medical-grade components for consistent therapeutic outcomes. We deliver high-performance devices that match international standards — at a significantly better price point.
+            </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
               <Button size="lg" className="rounded-full px-8" asChild>
@@ -53,7 +48,7 @@ const AboutHero = () => {
               <img
                 src={aboutHero}
                 alt="Professional physiotherapy treatment setting at Sun Medisys partner clinic"
-                className="w-full h-auto object-cover"
+                className="w-full h-[500px] md:h-[600px] object-cover"
               />
             </div>
           </div>
