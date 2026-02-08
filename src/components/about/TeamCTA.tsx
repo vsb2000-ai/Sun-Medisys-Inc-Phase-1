@@ -26,8 +26,7 @@ const TeamCTA = () => {
           </Button>
           <Button
             size="lg"
-            variant="outline"
-            className="rounded-full px-8 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+            className="rounded-full px-8 bg-secondary text-secondary-foreground hover:bg-secondary/90"
             asChild
           >
             <Link to="/contact#inquiry">Request a Quote</Link>
