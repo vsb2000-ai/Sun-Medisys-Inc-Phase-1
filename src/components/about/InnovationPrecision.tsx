@@ -1,43 +1,7 @@
-import { FlaskConical, Factory, Palette, Stethoscope, Cpu, Settings } from "lucide-react";
-
-const offerings = [
-  {
-    icon: FlaskConical,
-    title: "Medical Device R&D",
-    description:
-      "In-house research and development focused on next-generation physiotherapy and rehabilitation technologies.",
-  },
-  {
-    icon: Factory,
-    title: "Manufacturing",
-    description:
-      "State-of-the-art production facilities delivering precision-engineered medical devices at scale.",
-  },
-  {
-    icon: Palette,
-    title: "OEM Branding",
-    description:
-      "White-label and custom branding solutions for distributors and healthcare companies worldwide.",
-  },
-  {
-    icon: Stethoscope,
-    title: "Clinical Validation",
-    description:
-      "Rigorous clinical testing and validation protocols ensuring every device meets therapeutic efficacy standards.",
-  },
-  {
-    icon: Cpu,
-    title: "PCB & Architecture",
-    description:
-      "Custom PCB design and system architecture tailored for medical-grade performance and reliability.",
-  },
-  {
-    icon: Settings,
-    title: "Product Engineering",
-    description:
-      "End-to-end product engineering from concept through production-ready designs with full documentation.",
-  },
-];
+import { Cpu, FlaskConical, Stethoscope } from "lucide-react";
+import pcbImage from "@/assets/offerings/pcb-design.jpg";
+import rndImage from "@/assets/offerings/rnd-excellence.jpg";
+import clinicalImage from "@/assets/offerings/clinical-validation.jpg";
 
 const InnovationPrecision = () => {
   return (
@@ -60,26 +24,69 @@ const InnovationPrecision = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {offerings.map((item, index) => {
-            const IconComp = item.icon;
-            return (
-              <div
-                key={index}
-                className="bg-card rounded-2xl p-6 border border-border/50 shadow-md transition-all duration-300 hover:shadow-[0_8px_30px_rgba(33,185,242,0.15)]"
-              >
-                <div className="h-12 w-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5">
-                  <IconComp className="h-6 w-6 text-secondary" />
-                </div>
-                <h3 className="text-lg font-bold text-heading mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {item.description}
-                </p>
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          {/* Left - Large card with image */}
+          <div className="relative rounded-2xl overflow-hidden md:row-span-2 min-h-[320px] md:min-h-0 group">
+            <img
+              src={pcbImage}
+              alt="Advanced PCB Design & Device Manufacturing"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
+            <div className="relative h-full flex flex-col justify-between p-6 text-white">
+              <h3 className="text-xl font-bold leading-tight max-w-[200px]">
+                Advanced PCB Design & Device Manufacturing
+              </h3>
+              <p className="text-sm text-white/80 leading-relaxed">
+                Custom PCB design and system architecture tailored for medical-grade performance and reliability.
+              </p>
+            </div>
+          </div>
+
+          {/* Middle Top - R&D card */}
+          <div className="relative rounded-2xl overflow-hidden min-h-[200px] group">
+            <img
+              src={rndImage}
+              alt="Domestic R&D Excellence"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative h-full flex flex-col items-center justify-end p-6 text-white text-center">
+              <div className="h-11 w-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
+                <FlaskConical className="h-5 w-5 text-white" />
               </div>
-            );
-          })}
+              <h3 className="text-base font-bold">Domestic R&D Excellence</h3>
+            </div>
+          </div>
+
+          {/* Right - Key Achievement card */}
+          <div className="rounded-2xl bg-primary text-primary-foreground p-6 flex flex-col justify-center md:row-span-2">
+            <div className="inline-flex items-center gap-2 mb-4">
+              <span className="text-xs font-bold tracking-widest uppercase opacity-80">
+                Key Achievement
+              </span>
+            </div>
+            <p className="text-base md:text-lg font-semibold leading-relaxed">
+              Where engineering excellence meets clinical expertise. Our in-house team combines decades of R&D and manufacturing experience to deliver devices that set new benchmarks in physiotherapy innovation.
+            </p>
+          </div>
+
+          {/* Middle Bottom - Clinical Validation card */}
+          <div className="relative rounded-2xl overflow-hidden min-h-[200px] group">
+            <img
+              src={clinicalImage}
+              alt="Clinical Validation"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="relative h-full flex flex-col items-center justify-end p-6 text-white text-center">
+              <div className="h-11 w-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
+                <Stethoscope className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="text-base font-bold">Clinical Validation</h3>
+            </div>
+          </div>
         </div>
       </div>
     </section>
