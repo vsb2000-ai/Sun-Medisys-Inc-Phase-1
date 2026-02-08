@@ -1,5 +1,6 @@
 import ceCertificate from "@/assets/certificates/ce-certificate.jpg";
 import isoCertificate from "@/assets/certificates/iso-certificate.jpg";
+import gmpCertificate from "@/assets/certificates/gmp-certificate.jpg";
 
 const certificates = [
   {
@@ -11,6 +12,11 @@ const certificates = [
     image: isoCertificate,
     title: "ISO 13485",
     description: "Quality Management System for medical device manufacturing.",
+  },
+  {
+    image: gmpCertificate,
+    title: "GMP Compliant",
+    description: "Good Manufacturing Practice for consistent quality control.",
   },
 ];
 
@@ -35,7 +41,7 @@ const Certifications = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {certificates.map((cert, index) => (
             <div key={index} className="text-center">
               <div className="bg-card rounded-2xl border border-border/50 shadow-md overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgba(33,185,242,0.15)]">
