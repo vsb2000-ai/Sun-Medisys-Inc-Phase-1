@@ -1,33 +1,29 @@
-import { Search, Box, TestTubeDiagonal, CheckCircle2, ArrowRight } from "lucide-react";
+import { Search, Compass, TestTubeDiagonal, CheckCircle2 } from "lucide-react";
 
 const steps = [
   {
     icon: Search,
-    phase: "Phase 1",
     title: "Conceptualization & Research",
     description:
-      "Market analysis, clinical need identification, and feasibility studies to define product scope and therapeutic objectives.",
+      "Our R&D begins with a deep dive into market needs and technological possibilities. We conduct extensive research to identify gaps and opportunities, laying the groundwork for innovative solutions.",
   },
   {
-    icon: Box,
-    phase: "Phase 2",
+    icon: Compass,
     title: "Prototyping & Simulation",
     description:
-      "Rapid prototyping with CAD modeling, PCB design, and functional simulations to validate core engineering concepts.",
+      "We transform concepts into tangible prototypes using advanced simulation tools. This phase involves rigorous testing and refinement to ensure designs meet functional and safety requirements.",
   },
   {
     icon: TestTubeDiagonal,
-    phase: "Phase 3",
     title: "Iterative Clinical Testing",
     description:
-      "Multi-stage clinical trials with healthcare professionals to refine performance, safety, and user experience.",
+      "Prototypes undergo iterative clinical testing in real-world settings. Feedback from healthcare professionals drives continuous improvements, ensuring our devices meet clinical demands.",
   },
   {
     icon: CheckCircle2,
-    phase: "Phase 4",
     title: "Final Performance Validation",
     description:
-      "Comprehensive quality assurance, certification compliance (CE, ISO), and production-readiness verification.",
+      "Final products undergo rigorous performance validation to confirm they meet all specifications and regulatory standards. This ensures reliability and effectiveness in clinical use.",
   },
 ];
 
@@ -52,26 +48,17 @@ const RnDCycle = () => {
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="max-w-5xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-6 relative">
+        {/* Vertical list layout */}
+        <div className="max-w-3xl mx-auto">
+          <div className="divide-y divide-border">
             {steps.map((step, index) => {
               const IconComp = step.icon;
-              const isLast = index === steps.length - 1;
               return (
-                <div key={index} className="relative">
-                  {/* Card */}
-                  <div className="bg-card rounded-2xl p-6 border border-border/50 shadow-md h-full transition-all duration-300 hover:shadow-[0_8px_30px_rgba(33,185,242,0.15)]">
-                    {/* Phase badge */}
-                    <span className="text-xs font-bold text-secondary tracking-wider mb-3 block">
-                      {step.phase}
-                    </span>
-
-                    {/* Icon */}
-                    <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                      <IconComp className="h-6 w-6 text-primary" />
-                    </div>
-
+                <div key={index} className="flex gap-5 py-8 first:pt-0 last:pb-0">
+                  <div className="flex-shrink-0 mt-1">
+                    <IconComp className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                  <div>
                     <h3 className="text-base font-bold text-heading mb-2">
                       {step.title}
                     </h3>
@@ -79,13 +66,6 @@ const RnDCycle = () => {
                       {step.description}
                     </p>
                   </div>
-
-                  {/* Connector Arrow (hidden on last and on mobile) */}
-                  {!isLast && (
-                    <div className="hidden md:flex absolute top-1/2 -right-3 transform -translate-y-1/2 z-10">
-                      <ArrowRight className="h-5 w-5 text-secondary" />
-                    </div>
-                  )}
                 </div>
               );
             })}
