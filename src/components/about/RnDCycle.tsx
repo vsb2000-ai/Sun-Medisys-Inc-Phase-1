@@ -1,4 +1,4 @@
-import { Search, Compass, TestTubeDiagonal, CheckCircle2 } from "lucide-react";
+import { Search, Compass, TestTubeDiagonal, CheckCircle2, ChevronDown } from "lucide-react";
 
 const steps = [
   {
@@ -50,22 +50,31 @@ const RnDCycle = () => {
 
         {/* Vertical list layout */}
         <div className="max-w-3xl mx-auto">
-          <div className="divide-y divide-border">
+          <div>
             {steps.map((step, index) => {
               const IconComp = step.icon;
               return (
-                <div key={index} className="flex gap-5 py-8 first:pt-0 last:pb-0">
-                  <div className="flex-shrink-0 mt-1">
-                    <IconComp className="h-5 w-5 text-muted-foreground" />
+                <div key={index}>
+                  <div className="flex gap-5 py-6">
+                    <div className="flex-shrink-0 mt-1 w-5 flex justify-center">
+                      <IconComp className="h-5 w-5 text-muted-foreground" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-heading mb-2">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-heading mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
+                  {index < steps.length - 1 && (
+                    <div className="flex gap-5">
+                      <div className="flex-shrink-0 w-5 flex justify-center">
+                        <ChevronDown className="h-5 w-5 text-secondary/40" />
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
