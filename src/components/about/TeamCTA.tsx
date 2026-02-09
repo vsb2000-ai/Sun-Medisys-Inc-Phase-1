@@ -43,7 +43,7 @@ const TeamCTA = () => {
               {/* Glow border effect */}
               <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-secondary/30 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-              <div className={`relative rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] p-7 md:p-8 h-full transition-all duration-500 group-hover:bg-white/[0.07] group-hover:border-white/[0.15] ${i === 1 ? "shadow-[0_0_30px_rgba(33,185,242,0.15)] border-secondary/20" : ""}`}>
+              <div className={`relative rounded-2xl bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] p-7 md:p-8 h-full transition-all duration-500 group-hover:bg-white/[0.07] group-hover:border-white/[0.15] ${i === 1 ? "shadow-[0_0_30px_rgba(33,185,242,0.15)] border-secondary/20" : "shadow-[0_0_20px_rgba(33,185,242,0.08)] border-secondary/10"}`}>
                 {/* Stage label */}
                 <span className="inline-block text-xs font-bold tracking-[0.2em] uppercase text-secondary mb-5">
                   {stage.label}
