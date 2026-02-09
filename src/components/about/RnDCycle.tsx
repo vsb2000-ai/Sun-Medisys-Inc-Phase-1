@@ -47,7 +47,7 @@ const RnDCycle = () => {
                     <div className="relative flex-shrink-0 w-5 flex flex-col items-center">
                       <IconComp className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-1" />
                       {!isLast && (
-                        <div className="w-px flex-1 bg-border mt-2" />
+                        <div className="w-px flex-1 bg-[#929292] mt-2" />
                       )}
                     </div>
                     <div>
@@ -61,7 +61,7 @@ const RnDCycle = () => {
                   </div>
                   {!isLast && <div className="flex gap-5">
                       <div className="flex-shrink-0 w-5 flex justify-center">
-                        <ChevronDown className="h-5 w-5 text-[#3058b5]" />
+                        <ChevronDown className="h-5 w-5 text-[#929292]" />
                       </div>
                     </div>}
                 </div>;
