@@ -39,7 +39,7 @@ const TeamCTA = () => {
 
         {/* Benefits — staggered asymmetric layout */}
         <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto mb-16 md:mb-20">
-          {stages.map((stage, i) => <div key={stage.label} className="relative group">
+          {stages.map((stage, i) => <div key={stage.label} className={`relative group ${i === 1 ? "md:-mx-3 md:-my-2" : ""}`}>
               {/* Glow border effect */}
               <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-secondary/30 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
