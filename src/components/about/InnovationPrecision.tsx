@@ -2,10 +2,8 @@ import { Cpu, FlaskConical, Stethoscope } from "lucide-react";
 import pcbImage from "@/assets/offerings/pcb-design.jpg";
 import rndImage from "@/assets/offerings/rnd-excellence.jpg";
 import clinicalImage from "@/assets/offerings/clinical-validation.jpg";
-
 const InnovationPrecision = () => {
-  return (
-    <section id="innovation" className="py-16 md:py-24 bg-background">
+  return <section id="innovation" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full mb-6">
@@ -28,14 +26,10 @@ const InnovationPrecision = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {/* Left - Large card with image */}
           <div className="relative rounded-2xl overflow-hidden md:row-span-2 min-h-[320px] md:min-h-0 group">
-            <img
-              src={pcbImage}
-              alt="Advanced PCB Design & Device Manufacturing"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src={pcbImage} alt="Advanced PCB Design & Device Manufacturing" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
             <div className="relative h-full flex flex-col justify-between p-6 text-white">
-              <h3 className="text-xl font-bold leading-tight max-w-[200px]">
+              <h3 className="text-xl font-bold leading-tight max-w-[200px] text-white">
                 Advanced PCB Design & Device Manufacturing
               </h3>
               <p className="text-sm text-white/80 leading-relaxed">
@@ -46,17 +40,13 @@ const InnovationPrecision = () => {
 
           {/* Middle Top - R&D card */}
           <div className="relative rounded-2xl overflow-hidden min-h-[200px] group">
-            <img
-              src={rndImage}
-              alt="Domestic R&D Excellence"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src={rndImage} alt="Domestic R&D Excellence" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="relative h-full flex flex-col items-center justify-end p-6 text-white text-center">
               <div className="h-11 w-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
                 <FlaskConical className="h-5 w-5 text-white" />
               </div>
-              <h3 className="text-base font-bold">Domestic R&D Excellence</h3>
+              <h3 className="text-base font-bold text-white">Domestic R&D Excellence</h3>
             </div>
           </div>
 
@@ -74,23 +64,17 @@ const InnovationPrecision = () => {
 
           {/* Middle Bottom - Clinical Validation card */}
           <div className="relative rounded-2xl overflow-hidden min-h-[200px] group">
-            <img
-              src={clinicalImage}
-              alt="Clinical Validation"
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+            <img src={clinicalImage} alt="Clinical Validation" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
             <div className="relative h-full flex flex-col items-center justify-end p-6 text-white text-center">
               <div className="h-11 w-11 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-3">
                 <Stethoscope className="h-5 w-5 text-white" />
               </div>
-              <h3 className="text-base font-bold">Clinical Validation</h3>
+              <h3 className="text-base font-bold text-white">Clinical Validation</h3>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default InnovationPrecision;
