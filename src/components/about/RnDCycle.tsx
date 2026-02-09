@@ -1,35 +1,23 @@
 import { Search, Compass, TestTubeDiagonal, CheckCircle2, ChevronDown } from "lucide-react";
-
-const steps = [
-  {
-    icon: Search,
-    title: "Conceptualization & Research",
-    description:
-      "Our R&D begins with a deep dive into market needs and technological possibilities. We conduct extensive research to identify gaps and opportunities, laying the groundwork for innovative solutions.",
-  },
-  {
-    icon: Compass,
-    title: "Prototyping & Simulation",
-    description:
-      "We transform concepts into tangible prototypes using advanced simulation tools. This phase involves rigorous testing and refinement to ensure designs meet functional and safety requirements.",
-  },
-  {
-    icon: TestTubeDiagonal,
-    title: "Iterative Clinical Testing",
-    description:
-      "Prototypes undergo iterative clinical testing in real-world settings. Feedback from healthcare professionals drives continuous improvements, ensuring our devices meet clinical demands.",
-  },
-  {
-    icon: CheckCircle2,
-    title: "Final Performance Validation",
-    description:
-      "Final products undergo rigorous performance validation to confirm they meet all specifications and regulatory standards. This ensures reliability and effectiveness in clinical use.",
-  },
-];
-
+const steps = [{
+  icon: Search,
+  title: "Conceptualization & Research",
+  description: "Our R&D begins with a deep dive into market needs and technological possibilities. We conduct extensive research to identify gaps and opportunities, laying the groundwork for innovative solutions."
+}, {
+  icon: Compass,
+  title: "Prototyping & Simulation",
+  description: "We transform concepts into tangible prototypes using advanced simulation tools. This phase involves rigorous testing and refinement to ensure designs meet functional and safety requirements."
+}, {
+  icon: TestTubeDiagonal,
+  title: "Iterative Clinical Testing",
+  description: "Prototypes undergo iterative clinical testing in real-world settings. Feedback from healthcare professionals drives continuous improvements, ensuring our devices meet clinical demands."
+}, {
+  icon: CheckCircle2,
+  title: "Final Performance Validation",
+  description: "Final products undergo rigorous performance validation to confirm they meet all specifications and regulatory standards. This ensures reliability and effectiveness in clinical use."
+}];
 const RnDCycle = () => {
-  return (
-    <section className="py-16 md:py-24 bg-background">
+  return <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full mb-6">
@@ -52,9 +40,8 @@ const RnDCycle = () => {
         <div className="max-w-3xl mx-auto">
           <div>
             {steps.map((step, index) => {
-              const IconComp = step.icon;
-              return (
-                <div key={index}>
+            const IconComp = step.icon;
+            return <div key={index}>
                   <div className="flex gap-5 py-6">
                     <div className="flex-shrink-0 mt-1 w-5 flex justify-center">
                       <IconComp className="h-5 w-5 text-muted-foreground" />
@@ -68,21 +55,16 @@ const RnDCycle = () => {
                       </p>
                     </div>
                   </div>
-                  {index < steps.length - 1 && (
-                    <div className="flex gap-5">
+                  {index < steps.length - 1 && <div className="flex gap-5">
                       <div className="flex-shrink-0 w-5 flex justify-center">
-                        <ChevronDown className="h-5 w-5 text-secondary/40" />
+                        <ChevronDown className="h-5 w-5 text-[#3058b5]" />
                       </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+                    </div>}
+                </div>;
+          })}
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default RnDCycle;
