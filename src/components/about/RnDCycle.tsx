@@ -41,10 +41,14 @@ const RnDCycle = () => {
           <div>
             {steps.map((step, index) => {
             const IconComp = step.icon;
+            const isLast = index === steps.length - 1;
             return <div key={index}>
                   <div className="flex gap-5 py-6">
-                    <div className="flex-shrink-0 mt-1 w-5 flex justify-center">
-                      <IconComp className="h-5 w-5 text-muted-foreground" />
+                    <div className="relative flex-shrink-0 w-5 flex flex-col items-center">
+                      <IconComp className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-1" />
+                      {!isLast && (
+                        <div className="w-px flex-1 bg-border mt-2" />
+                      )}
                     </div>
                     <div>
                       <h3 className="text-base font-bold text-heading mb-2">
@@ -55,7 +59,7 @@ const RnDCycle = () => {
                       </p>
                     </div>
                   </div>
-                  {index < steps.length - 1 && <div className="flex gap-5">
+                  {!isLast && <div className="flex gap-5">
                       <div className="flex-shrink-0 w-5 flex justify-center">
                         <ChevronDown className="h-5 w-5 text-[#3058b5]" />
                       </div>
