@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import ultrasoundImg from "@/assets/categories/ultrasound-therapy.webp";
 import tensImg from "@/assets/categories/tens-therapy.webp";
 import specialImg from "@/assets/categories/special-therapy.webp";
@@ -9,23 +10,28 @@ const ProductCategories = () => {
   const categories = [{
     name: "TENS Therapy Equipment",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: tensImg
+    image: tensImg,
+    categoryId: "tens-therapy"
   }, {
     name: "Ultrasound Therapy Equipment",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: ultrasoundImg
+    image: ultrasoundImg,
+    categoryId: "ultrasound-therapy"
   }, {
     name: "LASER Therapy Equipment",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: laserImg
+    image: laserImg,
+    categoryId: "laser-therapy"
   }, {
     name: "Interferential Therapy Equipment",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: interferentialImg
+    image: interferentialImg,
+    categoryId: "interferential-therapy"
   }, {
     name: "Special Therapy Equipment",
     description: "Ergonomic height-adjustable with premium cushioning for optimal patient comfort and therapist access",
-    image: specialImg
+    image: specialImg,
+    categoryId: "specialty-devices"
   }];
 
   return (
@@ -62,12 +68,13 @@ interface CategoryCardProps {
     name: string;
     description: string;
     image: string;
+    categoryId: string;
   };
 }
 
 const CategoryCard = ({ category }: CategoryCardProps) => {
   return (
-    <div className="group bg-card rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer">
+    <Link to={`/products?category=${category.categoryId}`} className="group bg-card rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer block">
       {/* Category Image Container */}
       <div className="rounded-t-2xl overflow-hidden bg-white">
         <img
@@ -85,14 +92,14 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
         </p>
 
         {/* Link with smooth animation on card hover */}
-        <a href="#" className="inline-flex items-center text-secondary font-medium text-sm">
+        <span className="inline-flex items-center text-secondary font-medium text-sm">
           <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-secondary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
             Explore Category
           </span>
           <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </a>
+        </span>
       </div>
-    </div>
+    </Link>
   );
 };
 

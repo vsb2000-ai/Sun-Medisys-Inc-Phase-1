@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import ultrasoundImg from "@/assets/products/ultrasound-therapy.webp";
 import tecarImg from "@/assets/products/tecar-therapy.webp";
 import laserImg from "@/assets/products/laser-therapy.webp";
@@ -47,12 +48,12 @@ const FeaturedProducts = () => {
                 </p>
                 
                 {/* Link with smooth animation on card hover */}
-                <a href="#" className="inline-flex items-center text-secondary font-medium text-sm">
+                <Link to="/products" className="inline-flex items-center text-secondary font-medium text-sm">
                   <span className="relative after:content-[''] after:absolute after:w-full after:scale-x-0 after:h-0.5 after:bottom-0 after:left-0 after:bg-secondary after:origin-bottom-left after:transition-transform after:duration-300 group-hover:after:scale-x-100">
                     View Product
                   </span>
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>)}
         </div>
