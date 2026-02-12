@@ -48,7 +48,7 @@ const AboutHero = () => {
               <img
                 src={aboutHero}
                 alt="Professional physiotherapy treatment setting at Sun Medisys partner clinic"
-                className="w-full h-[500px] md:h-[600px] object-cover"
+                className="w-full h-[350px] md:h-[400px] object-cover"
               />
             </div>
           </div>
