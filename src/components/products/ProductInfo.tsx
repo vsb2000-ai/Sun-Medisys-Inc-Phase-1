@@ -42,7 +42,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
 
       {/* Name */}
       <div>
-        <h1 className="text-4xl md:text-5xl font-bold text-heading mb-2">{product.name}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-heading mb-2">{product.name}</h1>
         {product.fullName && (
           <p className="text-primary font-medium text-base">{product.fullName}</p>
         )}
