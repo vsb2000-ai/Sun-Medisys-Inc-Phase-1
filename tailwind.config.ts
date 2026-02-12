@@ -7,7 +7,7 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "1.2rem",
+      padding: "1.6rem",
       screens: {
         "2xl": "1200px",
       },
