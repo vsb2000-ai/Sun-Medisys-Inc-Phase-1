@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleCheckBig } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SeriesBadge from "./SeriesBadge";
@@ -32,14 +32,12 @@ const ProductCard = ({ product }: ProductCardProps) => {
         </p>
 
         {/* USPs */}
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-col gap-1.5 mb-4">
           {product.usps.map((usp) => (
-            <span
-              key={usp}
-              className="inline-flex items-center rounded-md bg-accent px-2 py-1 text-xs font-medium text-accent-foreground"
-            >
-              {usp}
-            </span>
+            <div key={usp} className="flex items-center gap-2 text-sm text-muted-foreground">
+              <CircleCheckBig className="h-4 w-4 text-primary shrink-0" />
+              <span>{usp}</span>
+            </div>
           ))}
         </div>
 
