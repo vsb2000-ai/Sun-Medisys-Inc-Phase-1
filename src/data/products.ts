@@ -35,38 +35,38 @@ export const categories: Category[] = [
     id: "specialty-devices",
     name: "Specialty Devices",
     description: "Advanced clinical solutions for specialized therapeutic needs",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     featured: true,
   },
   {
     id: "tens-therapy",
     name: "TENS Therapy Equipment",
     description: "Transcutaneous electrical nerve stimulation units",
-    image: "https://images.unsplash.com/photo-1631217314830-f1d5c49e6f04?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
   },
   {
     id: "ultrasound-therapy",
     name: "Ultrasound Therapy",
     description: "Therapeutic ultrasound devices for deep tissue treatment",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
   },
   {
     id: "traction-devices",
     name: "Traction Devices",
     description: "Cervical and lumbar traction therapy systems",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
   },
   {
     id: "laser-therapy",
     name: "LASER Therapy Equipment",
     description: "Low-level laser therapy for pain management",
-    image: "https://images.unsplash.com/photo-1579154204601-01d430248e4d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
   },
   {
     id: "interferential-therapy",
     name: "Interferential Therapy",
     description: "IFT units for deep tissue electrical stimulation",
-    image: "https://images.unsplash.com/photo-1576091160506-2173dba999ef?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
   },
 ];
 
@@ -107,7 +107,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "dyno-series",
     description: "Dual-channel TENS unit with 25 preset protocols for effective pain management",
-    image: "https://images.unsplash.com/photo-1631217314830-f1d5c49e6f04?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["25 Preset Protocols", "Dual-Channel Output"],
   },
   {
@@ -116,7 +116,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "dyno-series",
     description: "1 & 3 MHz therapeutic ultrasound with continuous and pulsed modes",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Dual Frequency 1/3 MHz", "LCD Touchscreen"],
   },
   {
@@ -125,7 +125,7 @@ export const products: Product[] = [
     categoryId: "traction-devices",
     seriesId: "dyno-series",
     description: "Motorized cervical and lumbar traction unit with programmable cycles",
-    image: "https://images.unsplash.com/photo-1576087192825-dac6d9d30c03?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Cervical & Lumbar", "Programmable Cycles"],
   },
   {
@@ -134,7 +134,7 @@ export const products: Product[] = [
     categoryId: "laser-therapy",
     seriesId: "dyno-series",
     description: "Dual-probe low-level laser therapy device for accelerated tissue healing",
-    image: "https://images.unsplash.com/photo-1579154204601-01d430248e4d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Dual Probe System", "Class 3B Laser"],
   },
   {
@@ -143,7 +143,7 @@ export const products: Product[] = [
     categoryId: "interferential-therapy",
     seriesId: "dyno-series",
     description: "4-channel IFT unit with vacuum electrode support and auto-scan",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["4-Channel IFT", "Vacuum Electrode Support"],
   },
 
@@ -154,7 +154,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "neo-series",
     description: "Compact 2-channel TENS device with intuitive digital controls",
-    image: "https://images.unsplash.com/photo-1631217314830-f1d5c49e6f04?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Compact Design", "Digital Controls"],
   },
   {
@@ -163,7 +163,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "neo-series",
     description: "Portable 1 MHz ultrasound unit with ergonomic applicator head",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Portable Unit", "Ergonomic Head"],
   },
   {
@@ -172,7 +172,7 @@ export const products: Product[] = [
     categoryId: "laser-therapy",
     seriesId: "neo-series",
     description: "Single-probe LLLT device optimized for point-specific treatments",
-    image: "https://images.unsplash.com/photo-1579154204601-01d430248e4d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Point-Specific Therapy", "Lightweight Build"],
   },
 
@@ -183,7 +183,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "pro-series",
     description: "Advanced multi-mode TENS with EMS, IFT, and Russian stimulation built in",
-    image: "https://images.unsplash.com/photo-1631217314830-f1d5c49e6f04?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Multi-Mode Therapy", "Clinical Grade"],
   },
   {
@@ -192,7 +192,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "pro-series",
     description: "Premium 1/3 MHz combo ultrasound with real-time dosage feedback",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Real-Time Feedback", "Combo 1/3 MHz"],
   },
   {
@@ -201,7 +201,7 @@ export const products: Product[] = [
     categoryId: "traction-devices",
     seriesId: "pro-series",
     description: "Digital traction system with automatic weight progression",
-    image: "https://images.unsplash.com/photo-1576087192825-dac6d9d30c03?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Auto Weight Progression", "Safety Lock"],
   },
   {
@@ -210,7 +210,7 @@ export const products: Product[] = [
     categoryId: "interferential-therapy",
     seriesId: "pro-series",
     description: "Advanced IFT with pre-modulated and vector scan capabilities",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Vector Scan Mode", "Pre-Modulated IFT"],
   },
 
@@ -221,7 +221,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "aura-series",
     description: "Ultra-portable TENS with rechargeable battery and wireless pads",
-    image: "https://images.unsplash.com/photo-1631217314830-f1d5c49e6f04?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Wireless Pads", "Rechargeable Battery"],
   },
   {
@@ -230,7 +230,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "aura-series",
     description: "Handheld ultrasound unit designed for home-visit physiotherapy",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Handheld Design", "Home-Visit Ready"],
   },
   {
@@ -239,7 +239,7 @@ export const products: Product[] = [
     categoryId: "specialty-devices",
     seriesId: "aura-series",
     description: "448 kHz radiofrequency TECAR therapy unit for deep tissue recovery",
-    image: "https://images.unsplash.com/photo-1576087192825-dac6d9d30c03?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["448 kHz RF", "Deep Tissue Therapy"],
   },
   {
@@ -248,7 +248,7 @@ export const products: Product[] = [
     categoryId: "specialty-devices",
     seriesId: "neo-series",
     description: "Combination therapy unit with ultrasound and electrical stimulation",
-    image: "https://images.unsplash.com/photo-1579154204601-01d430248e4d?w=600&h=400&fit=crop",
+    image: "/placeholder.svg",
     usps: ["Combo Therapy", "Compact Footprint"],
   },
 ];
