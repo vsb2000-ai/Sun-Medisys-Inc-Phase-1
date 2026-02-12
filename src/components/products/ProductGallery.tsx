@@ -13,9 +13,9 @@ const ProductGallery = ({ product }: ProductGalleryProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-3 max-w-md mx-auto lg:mx-0">
       {/* Main Image */}
-      <div className="aspect-square rounded-2xl overflow-hidden border border-border bg-muted">
+      <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-border bg-muted">
         <img
           src={allImages[activeIndex]}
           alt={product.name}
@@ -25,12 +25,12 @@ const ProductGallery = ({ product }: ProductGalleryProps) => {
 
       {/* Thumbnails */}
       {allImages.length > 1 && (
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           {allImages.map((img, i) => (
             <button
               key={i}
               onClick={() => setActiveIndex(i)}
-              className={`w-20 h-20 rounded-lg overflow-hidden border-2 transition-colors ${
+              className={`w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors ${
                 i === activeIndex
                   ? "border-primary"
                   : "border-border hover:border-primary/50"
