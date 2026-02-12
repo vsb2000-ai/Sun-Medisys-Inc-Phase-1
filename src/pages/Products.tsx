@@ -4,6 +4,7 @@ import ProductsHero from "@/components/products/ProductsHero";
 import TrustBar from "@/components/products/TrustBar";
 import CategoryBrowser from "@/components/products/CategoryBrowser";
 import SeriesExplorer from "@/components/products/SeriesExplorer";
+import InquiryForm from "@/components/InquiryForm";
 
 const Products = () => {
   return (
@@ -14,6 +15,7 @@ const Products = () => {
         <TrustBar />
         <CategoryBrowser />
         <SeriesExplorer />
+        <InquiryForm />
       </main>
       <Footer />
     </div>
