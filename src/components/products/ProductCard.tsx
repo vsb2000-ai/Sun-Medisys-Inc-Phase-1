@@ -1,5 +1,6 @@
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import SeriesBadge from "./SeriesBadge";
 import type { Product } from "@/data/products";
 
@@ -9,48 +10,48 @@ interface ProductCardProps {
 
 const ProductCard = ({ product }: ProductCardProps) => {
   return (
-    <div className="group bg-card rounded-3xl border border-border shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col">
-      {/* Image Container */}
-      <div className="relative overflow-hidden bg-muted aspect-square">
+    <div className="group bg-card rounded-2xl border border-border shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col">
+      {/* Image */}
+      <div className="relative rounded-t-2xl overflow-hidden bg-muted aspect-[4/3]">
         <img
           src={product.image}
           alt={product.name}
           className="w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-105"
         />
         {/* Series Badge overlay */}
-        <div className="absolute top-4 left-4">
+        <div className="absolute top-3 left-3">
           <SeriesBadge seriesId={product.seriesId} />
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-6 flex flex-col flex-1">
-        {/* Title */}
-        <h3 className="text-2xl font-bold mb-3 text-heading">{product.name}</h3>
-
-        {/* Description */}
-        <p className="text-muted-foreground text-sm mb-5 leading-relaxed">
+      {/* Info */}
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className="text-lg font-bold mb-1 text-heading">{product.name}</h3>
+        <p className="text-muted-foreground text-sm mb-3 leading-relaxed line-clamp-2">
           {product.description}
         </p>
 
-        {/* USPs with Checkmarks */}
-        <div className="space-y-3 mb-6 flex-1">
+        {/* USPs */}
+        <div className="flex flex-wrap gap-2 mb-4">
           {product.usps.map((usp) => (
-            <div key={usp} className="flex items-start gap-3">
-              <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-              <span className="text-foreground text-sm">{usp}</span>
-            </div>
+            <span
+              key={usp}
+              className="inline-flex items-center rounded-md bg-accent px-2 py-1 text-xs font-medium text-accent-foreground"
+            >
+              {usp}
+            </span>
           ))}
         </div>
 
-        {/* CTA Button */}
-        <Link
-          to="/contact#inquiry"
-          className="inline-flex items-center justify-center w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-4 rounded-full transition-colors duration-300 gap-2"
-        >
-          Contact Sales
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        {/* CTA */}
+        <div className="mt-auto">
+          <Button asChild size="sm" className="rounded-full w-full">
+            <Link to="/contact#inquiry">
+              Inquire Now
+              <ArrowRight className="ml-1 h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </div>
   );
