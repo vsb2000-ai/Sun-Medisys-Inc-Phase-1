@@ -17,10 +17,10 @@ const ProductsHero = () => {
       {/* Content */}
       <div className="relative z-10 text-center px-4 py-12 max-w-2xl mx-auto">
         <h1 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-2 tracking-tight lg:text-4xl">
-          Great Quality Devices
+          Clinical Electrotherapy Equipment  
         </h1>
         <p className="text-lg text-white/80 mb-8 md:text-lg">
-          Explore our Product Catalog
+          Equipping Clinics with state-of-the-art physiotherapy modalities    
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <Button size="lg" className="rounded-full px-8" asChild>
