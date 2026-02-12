@@ -99,6 +99,8 @@ export const series: Series[] = [
 ];
 
 // --- Products ---
+import productImage from "@/assets/products/placeholder-product.jpg";
+
 export const products: Product[] = [
   // Dyno Series
   {
@@ -107,7 +109,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "dyno-series",
     description: "Dual-channel TENS unit with 25 preset protocols for effective pain management",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["25 Preset Protocols", "Dual-Channel Output"],
   },
   {
@@ -116,7 +118,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "dyno-series",
     description: "1 & 3 MHz therapeutic ultrasound with continuous and pulsed modes",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Dual Frequency 1/3 MHz", "LCD Touchscreen"],
   },
   {
@@ -125,7 +127,7 @@ export const products: Product[] = [
     categoryId: "traction-devices",
     seriesId: "dyno-series",
     description: "Motorized cervical and lumbar traction unit with programmable cycles",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Cervical & Lumbar", "Programmable Cycles"],
   },
   {
@@ -134,7 +136,7 @@ export const products: Product[] = [
     categoryId: "laser-therapy",
     seriesId: "dyno-series",
     description: "Dual-probe low-level laser therapy device for accelerated tissue healing",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Dual Probe System", "Class 3B Laser"],
   },
   {
@@ -143,7 +145,7 @@ export const products: Product[] = [
     categoryId: "interferential-therapy",
     seriesId: "dyno-series",
     description: "4-channel IFT unit with vacuum electrode support and auto-scan",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["4-Channel IFT", "Vacuum Electrode Support"],
   },
 
@@ -154,7 +156,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "neo-series",
     description: "Compact 2-channel TENS device with intuitive digital controls",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Compact Design", "Digital Controls"],
   },
   {
@@ -163,7 +165,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "neo-series",
     description: "Portable 1 MHz ultrasound unit with ergonomic applicator head",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Portable Unit", "Ergonomic Head"],
   },
   {
@@ -172,7 +174,7 @@ export const products: Product[] = [
     categoryId: "laser-therapy",
     seriesId: "neo-series",
     description: "Single-probe LLLT device optimized for point-specific treatments",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Point-Specific Therapy", "Lightweight Build"],
   },
 
@@ -183,7 +185,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "pro-series",
     description: "Advanced multi-mode TENS with EMS, IFT, and Russian stimulation built in",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Multi-Mode Therapy", "Clinical Grade"],
   },
   {
@@ -192,7 +194,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "pro-series",
     description: "Premium 1/3 MHz combo ultrasound with real-time dosage feedback",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Real-Time Feedback", "Combo 1/3 MHz"],
   },
   {
@@ -201,7 +203,7 @@ export const products: Product[] = [
     categoryId: "traction-devices",
     seriesId: "pro-series",
     description: "Digital traction system with automatic weight progression",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Auto Weight Progression", "Safety Lock"],
   },
   {
@@ -210,7 +212,7 @@ export const products: Product[] = [
     categoryId: "interferential-therapy",
     seriesId: "pro-series",
     description: "Advanced IFT with pre-modulated and vector scan capabilities",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Vector Scan Mode", "Pre-Modulated IFT"],
   },
 
@@ -221,7 +223,7 @@ export const products: Product[] = [
     categoryId: "tens-therapy",
     seriesId: "aura-series",
     description: "Ultra-portable TENS with rechargeable battery and wireless pads",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Wireless Pads", "Rechargeable Battery"],
   },
   {
@@ -230,7 +232,7 @@ export const products: Product[] = [
     categoryId: "ultrasound-therapy",
     seriesId: "aura-series",
     description: "Handheld ultrasound unit designed for home-visit physiotherapy",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Handheld Design", "Home-Visit Ready"],
   },
   {
@@ -239,7 +241,7 @@ export const products: Product[] = [
     categoryId: "specialty-devices",
     seriesId: "aura-series",
     description: "448 kHz radiofrequency TECAR therapy unit for deep tissue recovery",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["448 kHz RF", "Deep Tissue Therapy"],
   },
   {
@@ -248,7 +250,7 @@ export const products: Product[] = [
     categoryId: "specialty-devices",
     seriesId: "neo-series",
     description: "Combination therapy unit with ultrasound and electrical stimulation",
-    image: "/placeholder.svg",
+    image: productImage,
     usps: ["Combo Therapy", "Compact Footprint"],
   },
 ];
