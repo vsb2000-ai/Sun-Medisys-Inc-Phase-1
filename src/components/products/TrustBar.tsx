@@ -1,19 +1,32 @@
 import { Globe, ShieldCheck, Headphones } from "lucide-react";
 
 const trustItems = [
-  { icon: Globe, label: "Worldwide Shipping" },
-  { icon: ShieldCheck, label: "2 Years Guarantee" },
-  { icon: Headphones, label: "Customer Support" },
+  {
+    icon: Globe,
+    label: "Free Shipping Worldwide",
+    description: "Reliable delivery to clinics and hospitals across the globe",
+  },
+  {
+    icon: ShieldCheck,
+    label: "2 Years Guarantee",
+    description: "Complete peace of mind with our extended warranty coverage",
+  },
+  {
+    icon: Headphones,
+    label: "Customer Support 24/7",
+    description: "Dedicated technical assistance whenever you need it most",
+  },
 ];
 
 const TrustBar = () => (
-  <section className="bg-muted border-b border-border">
-    <div className="container mx-auto px-4 py-5">
-      <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
+  <section className="bg-background border-b border-border">
+    <div className="container mx-auto px-4 py-14">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8">
         {trustItems.map((item) => (
-          <div key={item.label} className="flex items-center gap-2 text-muted-foreground">
-            <item.icon className="h-5 w-5" />
-            <span className="text-sm font-medium">{item.label}</span>
+          <div key={item.label} className="flex flex-col items-center text-center gap-3">
+            <item.icon className="h-10 w-10 text-muted-foreground/60" strokeWidth={1.2} />
+            <h3 className="text-base font-semibold text-heading italic">{item.label}</h3>
+            <p className="text-sm text-muted-foreground max-w-[260px]">{item.description}</p>
           </div>
         ))}
       </div>
