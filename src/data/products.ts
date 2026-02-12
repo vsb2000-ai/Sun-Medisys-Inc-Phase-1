@@ -37,6 +37,11 @@ export interface Product {
   demoVideoUrl?: string;
   techSpecs?: { key: string; value: string }[];
   accessories?: { name: string; quantity: string; description: string }[];
+  features?: {
+    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+    label: string;
+    description: string;
+  }[];
 }
 
 // --- Categories ---

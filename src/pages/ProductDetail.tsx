@@ -3,8 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductInfo from "@/components/products/ProductInfo";
-import TechSpecs from "@/components/products/TechSpecs";
-import Accessories from "@/components/products/Accessories";
+import TechSpecsAndAccessories from "@/components/products/TechSpecsAndAccessories";
 import RelatedProducts from "@/components/products/RelatedProducts";
 import InquiryForm from "@/components/InquiryForm";
 import { products, getCategoryById } from "@/data/products";
@@ -93,15 +92,11 @@ const ProductDetail = () => {
           </section>
         )}
 
-        {/* Tech Specs */}
-        {product.techSpecs && product.techSpecs.length > 0 && (
-          <TechSpecs specs={product.techSpecs} />
-        )}
-
-        {/* Accessories */}
-        {product.accessories && product.accessories.length > 0 && (
-          <Accessories accessories={product.accessories} />
-        )}
+        {/* Tech Specs & Accessories */}
+        {(product.techSpecs && product.techSpecs.length > 0) ||
+        (product.accessories && product.accessories.length > 0) ? (
+          <TechSpecsAndAccessories product={product} />
+        ) : null}
 
         {/* Inquiry Form */}
         <InquiryForm />
