@@ -4,7 +4,7 @@ import heroBackground from "@/assets/products-hero-bg.jpg";
 
 const ProductsHero = () => {
   return (
-    <section className="relative min-h-[280px] md:min-h-[340px] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[336px] md:min-h-[408px] flex items-center justify-center overflow-hidden">
       {/* Background image */}
       <img
         src={heroBackground}
