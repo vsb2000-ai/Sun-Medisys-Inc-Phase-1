@@ -74,7 +74,7 @@ const Navbar = () => {
             {navItems.map((item) =>
               renderNavLink(
                 item,
-                "text-muted-foreground hover:text-heading transition-colors font-medium text-sm"
+                "text-muted-foreground hover:text-heading transition-colors font-medium text-base"
               )
             )}
           </div>
