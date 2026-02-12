@@ -1,4 +1,4 @@
-import { Phone, Download, ShieldCheck, Check } from "lucide-react";
+import { Phone, Download, ShieldCheck, Check, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import whatsappIcon from "@/assets/icons/whatsapp.svg";
@@ -90,6 +90,14 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
           <Button asChild variant="ghost" className="rounded-full">
             <a href={product.brochureUrl} download>
               <Download className="h-4 w-4" />
+            </a>
+          </Button>
+        )}
+
+        {product.manualUrl && (
+          <Button asChild variant="ghost" className="rounded-full">
+            <a href={product.manualUrl} download>
+              <BookOpen className="h-4 w-4" />
             </a>
           </Button>
         )}

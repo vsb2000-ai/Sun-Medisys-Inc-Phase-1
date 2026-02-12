@@ -34,6 +34,7 @@ export interface Product {
   modelNumber?: string;
   images?: { main: string; gallery: string[] };
   brochureUrl?: string;
+  manualUrl?: string;
   demoVideoUrl?: string;
   techSpecs?: { key: string; value: string }[];
   accessories?: { name: string; quantity: string; description: string }[];
