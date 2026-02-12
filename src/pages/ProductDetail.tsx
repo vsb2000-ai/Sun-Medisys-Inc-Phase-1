@@ -70,7 +70,7 @@ const ProductDetail = () => {
 
         {/* Hero: Gallery + Info */}
         <section className="container mx-auto px-4 pb-16">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-12 items-start">
             <ProductGallery product={product} />
             <ProductInfo product={product} />
           </div>
