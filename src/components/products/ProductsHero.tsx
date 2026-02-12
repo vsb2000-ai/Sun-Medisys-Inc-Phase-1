@@ -9,17 +9,17 @@ const ProductsHero = () => {
       <img
         src={heroBackground}
         alt="Advanced physiotherapy equipment"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
+        className="absolute inset-0 w-full h-full object-cover" />
+
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-heading/70" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-4 py-12 max-w-2xl mx-auto">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-2 tracking-tight">
+        <h1 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-2 tracking-tight lg:text-4xl">
           Great Quality Devices
         </h1>
-        <p className="text-lg md:text-xl text-white/80 mb-8">
+        <p className="text-lg text-white/80 mb-8 md:text-lg">
           Explore our Product Catalog
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -33,14 +33,14 @@ const ProductsHero = () => {
             size="lg"
             variant="outline"
             className="rounded-full px-8 border-white text-white hover:bg-white hover:text-heading bg-transparent"
-            asChild
-          >
+            asChild>
+
             <a href="#browse-category">Explore Catalog</a>
           </Button>
         </div>
       </div>
-    </section>
-  );
+    </section>);
+
 };
 
 export default ProductsHero;
