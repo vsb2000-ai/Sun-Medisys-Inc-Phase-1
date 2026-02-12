@@ -44,8 +44,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
         {/* CTA */}
         <div className="mt-auto">
           <Button asChild size="sm" className="rounded-full w-full">
-            <Link to="/contact#inquiry">
-              Inquire Now
+            <Link to={`/products/${product.id}`}>
+              View Details
               <ArrowRight className="ml-1 h-3.5 w-3.5" />
             </Link>
           </Button>
