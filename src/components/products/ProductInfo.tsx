@@ -1,7 +1,6 @@
-import { Phone, Download, ShieldCheck } from "lucide-react";
+import { Phone, Download, ShieldCheck, Shield, Clock, Zap, Sliders } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import SeriesBadge from "./SeriesBadge";
 import whatsappIcon from "@/assets/icons/whatsapp.svg";
 import type { Product } from "@/data/products";
 
@@ -14,53 +13,79 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
     `Hi, I'm interested in the ${product.name}. Could you share more details?`
   )}`;
 
-  return (
-    <div className="flex flex-col gap-5 py-2">
-      {/* Series Badge */}
-      <SeriesBadge seriesId={product.seriesId} />
+  // Default feature icons (can be customized per product later)
+  const defaultFeatures = [
+    { icon: Shield, label: "Durable Build", description: "Quick-start programs for immediate therapy" },
+    { icon: Clock, label: "Fast Setup", description: "Quick-start programs for immediate therapy" },
+    { icon: ShieldCheck, label: "Clinical Reliability", description: "Quick-start programs for immediate therapy" },
+    { icon: Sliders, label: "Accurate Control", description: "Quick-start programs for immediate therapy" },
+  ];
 
-      {/* Name */}
-      <div>
-        <h1 className="text-3xl md:text-4xl font-bold text-heading">{product.name}</h1>
-        {product.fullName && (
-          <p className="text-muted-foreground mt-1">{product.fullName}</p>
+  const features = product.features || defaultFeatures;
+
+  return (
+    <div className="flex flex-col gap-6 py-2">
+      {/* Top Meta Row: Therapy Type + Model */}
+      <div className="flex flex-wrap items-center gap-4 pb-2 border-b border-border">
+        {product.therapyType && (
+          <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+            <span className="w-2 h-2 rounded-full bg-primary"></span>
+            {product.therapyType}
+          </span>
+        )}
+        {product.modelNumber && (
+          <span className="text-sm text-muted-foreground">
+            Model Num: {product.modelNumber}
+          </span>
         )}
       </div>
 
-      {/* Therapy Type */}
-      {product.therapyType && (
-        <span className="inline-flex self-start items-center rounded-full bg-accent px-3 py-1 text-sm font-medium text-accent-foreground">
-          {product.therapyType}
-        </span>
-      )}
+      {/* Name */}
+      <div>
+        <h1 className="text-4xl md:text-5xl font-bold text-heading mb-2">{product.name}</h1>
+        {product.fullName && (
+          <p className="text-primary font-medium text-base">{product.fullName}</p>
+        )}
+      </div>
 
       {/* Certifications */}
       {product.certifications && product.certifications.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-3">
           {product.certifications.map((cert) => (
             <span
               key={cert}
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+              <ShieldCheck className="h-4 w-4 text-muted-foreground" />
               {cert}
             </span>
           ))}
         </div>
       )}
 
-      {/* Model Number */}
-      {product.modelNumber && (
-        <p className="text-sm text-muted-foreground">
-          Model: <span className="font-medium text-foreground">{product.modelNumber}</span>
-        </p>
-      )}
-
       {/* Description */}
-      <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+      <p className="text-muted-foreground text-base leading-relaxed">{product.description}</p>
+
+      {/* Features Grid */}
+      <div className="grid grid-cols-2 gap-4 py-4">
+        {features.map((feature) => {
+          const IconComponent = feature.icon;
+          return (
+            <div key={feature.label} className="flex flex-col gap-2">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
+                  <IconComponent className="h-4 w-4 text-primary" strokeWidth={2} />
+                </div>
+                <span className="font-semibold text-heading text-sm">{feature.label}</span>
+              </div>
+              <p className="text-xs text-muted-foreground ml-11">{feature.description}</p>
+            </div>
+          );
+        })}
+      </div>
 
       {/* CTAs */}
-      <div className="flex flex-wrap gap-3 pt-2">
+      <div className="flex flex-wrap gap-3 pt-4">
         <Button asChild className="rounded-full">
           <Link to="/contact#inquiry">
             <Phone className="mr-2 h-4 w-4" />
@@ -76,10 +101,9 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
         </Button>
 
         {product.brochureUrl && (
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="ghost" className="rounded-full">
             <a href={product.brochureUrl} download>
-              <Download className="mr-2 h-4 w-4" />
-              Brochure
+              <Download className="h-4 w-4" />
             </a>
           </Button>
         )}
