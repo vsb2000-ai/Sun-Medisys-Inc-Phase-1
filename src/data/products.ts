@@ -37,11 +37,7 @@ export interface Product {
   demoVideoUrl?: string;
   techSpecs?: { key: string; value: string }[];
   accessories?: { name: string; quantity: string; description: string }[];
-  features?: {
-    icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-    label: string;
-    description: string;
-  }[];
+  features?: string[]; // Up to 6 short feature strings
 }
 
 // --- Categories ---
@@ -282,6 +278,14 @@ export const products: Product[] = [
       { name: "Power Cable", quantity: "1", description: "Medical-grade power cord" },
       { name: "User Manual", quantity: "1", description: "Operating & maintenance guide" },
       { name: "Carrying Case", quantity: "1", description: "Padded transport case" },
+    ],
+    features: [
+      "448 kHz Radiofrequency Technology",
+      "Capacitive & Resistive Modes",
+      "7\" LCD Touchscreen Interface",
+      "Adjustable Power Up to 200W",
+      "Quick-Start Therapy Programs",
+      "Portable & Lightweight Design",
     ],
   },
   {
