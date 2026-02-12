@@ -64,7 +64,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
       )}
 
       {/* Description */}
-      <p className="text-muted-foreground text-base leading-relaxed">{product.description}</p>
+      <p className="text-muted-foreground text-base leading-relaxed line-clamp-4">{product.description}</p>
 
       {/* Features Grid */}
       <div className="grid grid-cols-2 gap-4 py-4">
