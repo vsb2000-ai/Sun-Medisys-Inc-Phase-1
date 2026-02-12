@@ -27,6 +27,16 @@ export interface Product {
   description: string;
   image: string;
   usps: [string, string];
+  // Detail page fields (optional so existing cards keep working)
+  fullName?: string;
+  therapyType?: string;
+  certifications?: string[];
+  modelNumber?: string;
+  images?: { main: string; gallery: string[] };
+  brochureUrl?: string;
+  demoVideoUrl?: string;
+  techSpecs?: { key: string; value: string }[];
+  accessories?: { name: string; quantity: string; description: string }[];
 }
 
 // --- Categories ---
@@ -243,6 +253,31 @@ export const products: Product[] = [
     description: "448 kHz radiofrequency TECAR therapy unit for deep tissue recovery",
     image: productImage,
     usps: ["448 kHz RF", "Deep Tissue Therapy"],
+    fullName: "Advanced Capacitive and Resistive Electro-Magnetic Therapy",
+    therapyType: "Electromagnetic Therapy",
+    certifications: ["CE", "ISO 9001", "ISO 13485"],
+    modelNumber: "SMI-TCR-01",
+    images: {
+      main: productImage,
+      gallery: [productImage, productImage, productImage],
+    },
+    demoVideoUrl: "",
+    techSpecs: [
+      { key: "Operating Frequency", value: "448 kHz" },
+      { key: "Output Power", value: "200W Max" },
+      { key: "Modes", value: "Capacitive & Resistive" },
+      { key: "Display", value: '7" LCD Touchscreen' },
+      { key: "Timer", value: "1–60 min, adjustable" },
+      { key: "Weight", value: "8.5 kg" },
+    ],
+    accessories: [
+      { name: "Capacitive Electrode", quantity: "1", description: "Standard 65mm diameter" },
+      { name: "Resistive Electrode", quantity: "1", description: "Standard 55mm diameter" },
+      { name: "Return Plate", quantity: "1", description: "Stainless steel ground plate" },
+      { name: "Power Cable", quantity: "1", description: "Medical-grade power cord" },
+      { name: "User Manual", quantity: "1", description: "Operating & maintenance guide" },
+      { name: "Carrying Case", quantity: "1", description: "Padded transport case" },
+    ],
   },
   {
     id: "auracombi",
