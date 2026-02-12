@@ -7,7 +7,7 @@ const AboutHero = () => {
   return (
     <section className="py-12 md:py-20 bg-[#f5f5f5]">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Left Content */}
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 bg-secondary/10 px-4 py-2 rounded-full">
@@ -48,7 +48,7 @@ const AboutHero = () => {
               <img
                 src={aboutHero}
                 alt="Professional physiotherapy treatment setting at Sun Medisys partner clinic"
-                className="w-full h-[350px] md:h-[400px] object-cover"
+                className="w-full h-[340px] object-cover"
               />
             </div>
           </div>
