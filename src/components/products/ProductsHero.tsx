@@ -4,7 +4,7 @@ import heroBackground from "@/assets/products-hero-bg.jpg";
 
 const ProductsHero = () => {
   return (
-    <section className="relative min-h-[520px] md:min-h-[600px] flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[280px] md:min-h-[340px] flex items-center justify-center overflow-hidden">
       {/* Background image */}
       <img
         src={heroBackground}
@@ -15,8 +15,8 @@ const ProductsHero = () => {
       <div className="absolute inset-0 bg-heading/70" />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-4 py-20 max-w-3xl mx-auto">
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4 tracking-tight">
+      <div className="relative z-10 text-center px-4 py-12 max-w-2xl mx-auto">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-2 tracking-tight">
           Great Quality Devices
         </h1>
         <p className="text-lg md:text-xl text-white/80 mb-8">
