@@ -1,46 +1,56 @@
 
 
-## Revamp: R&D Cycle Section -- Add Downward Arrow Connectors
+# Admin Panel - Phase 1: Setup and Product Management
 
-### What Changes
-The current R&D Cycle section displays four steps as a simple vertical list separated by dividers. We'll replace the dividers with downward-pointing arrows between each step, visually reinforcing the lifecycle flow from one phase to the next -- while keeping the same vertical list layout.
+## Overview
+We'll build the admin panel starting with Supabase setup and a Product Management CRUD interface. This is the first phase of a multi-phase admin panel that will eventually cover leads, content management, and more.
 
-### Design Approach
-- Remove the `divide-y divide-border` divider styling from the container.
-- Between each step (not after the last one), insert a small downward arrow icon using Lucide's `ArrowDown` or `ChevronDown` icon.
-- The arrow will be aligned with the icon column (left side), sitting vertically between two step icons to create a clear top-to-bottom flow.
-- The arrows will be styled in a subtle muted color (e.g., `text-secondary/40`) so they guide the eye without overpowering the content.
-- Spacing will be adjusted slightly so arrows sit naturally between steps.
+## Step 1: Connect Supabase
+- Enable Supabase (Lovable Cloud) on the project to get database, auth, and storage capabilities
 
-### Visual Structure
+## Step 2: Database Schema
+Create tables mirroring the existing static data structure:
 
-```text
-  [Icon]  Conceptualization & Research
-            Description text...
-    |
-    v
-  [Icon]  Prototyping & Simulation
-            Description text...
-    |
-    v
-  [Icon]  Iterative Clinical Testing
-            Description text...
-    |
-    v
-  [Icon]  Final Performance Validation
-            Description text...
-```
+- **categories** table: id (text, PK), name, description, image, featured (boolean), created_at
+- **series** table: id (text, PK), name, description, color, created_at
+- **products** table: id (text, PK), name, category_id (FK), series_id (FK), description, image, usps (text array), created_at, updated_at
+- **user_roles** table: for admin access control (following the security pattern with `app_role` enum and `has_role` helper function)
+- RLS policies: Only admins can insert/update/delete; public can read
 
-### Technical Details
+## Step 3: Seed Existing Data
+Migrate the 6 categories, 4 series, and 16 products from `src/data/products.ts` into the database
 
-**File: `src/components/about/RnDCycle.tsx`**
+## Step 4: Admin Authentication
+- Create `/admin/login` page with email/password auth via Supabase Auth
+- Protected route wrapper that checks admin role
+- Simple layout with sidebar navigation for admin pages
 
-1. Import `ChevronDown` from `lucide-react`.
-2. Remove `divide-y divide-border` from the steps container `div`.
-3. Update the `.map()` rendering to insert an arrow connector element after each step except the last:
-   - The arrow will be a small `ChevronDown` icon wrapped in a `div` that is aligned to the left icon column using the same `flex` + padding structure.
-   - Arrow styling: `text-secondary/40`, sized around `h-5 w-5`, centered under the icon column.
-4. Adjust vertical padding on steps (keep `py-6` or similar) so the arrows sit comfortably between items.
+## Step 5: Product Management Page (`/admin/products`)
+- **Product list view**: Searchable, filterable table showing all products with category/series badges
+- **Add product**: Form with fields for name, category (dropdown), series (dropdown), description, image upload, and USPs
+- **Edit product**: Pre-filled form for updating existing products
+- **Delete product**: Confirmation dialog before deletion
+- Inline management for categories and series (add/edit/delete from the same page or separate sub-tabs)
 
-No other files need to change. The layout remains a vertical list -- only the visual connectors between steps are added.
+## Step 6: Update Frontend Data Layer
+- Replace static imports from `src/data/products.ts` with Supabase queries using TanStack Query
+- Keep the same interfaces/types for backward compatibility
+- All existing pages (Products, SeriesDetail, Index) will fetch from the database instead of static data
 
+## Technical Details
+
+### New Files
+- `src/pages/admin/Login.tsx` - Admin login page
+- `src/pages/admin/Products.tsx` - Product management CRUD
+- `src/components/admin/AdminLayout.tsx` - Sidebar layout for admin pages
+- `src/components/admin/ProtectedRoute.tsx` - Auth guard component
+- `src/components/admin/ProductForm.tsx` - Reusable add/edit form
+- `src/integrations/supabase/` - Auto-generated client and types
+
+### New Routes
+- `/admin/login` - Login page
+- `/admin/products` - Product management
+
+### Dependencies
+- Supabase client (auto-added when connecting)
+- Existing shadcn components (Table, Dialog, Form, Input, Select, Button) already installed
