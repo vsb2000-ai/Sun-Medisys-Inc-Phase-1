@@ -1,84 +1,46 @@
 
 
-# Individual Product Detail Pages
+## Revamp: R&D Cycle Section -- Add Downward Arrow Connectors
 
-## Overview
-Add dedicated product pages for each device, designed with a clean data-driven structure that will easily transition to an admin CMS later. All product-specific data will be stored in a single centralized data file, making it trivial to swap to a database later.
+### What Changes
+The current R&D Cycle section displays four steps as a simple vertical list separated by dividers. We'll replace the dividers with downward-pointing arrows between each step, visually reinforcing the lifecycle flow from one phase to the next -- while keeping the same vertical list layout.
 
-## Page Layout (Top to Bottom)
+### Design Approach
+- Remove the `divide-y divide-border` divider styling from the container.
+- Between each step (not after the last one), insert a small downward arrow icon using Lucide's `ArrowDown` or `ChevronDown` icon.
+- The arrow will be aligned with the icon column (left side), sitting vertically between two step icons to create a clear top-to-bottom flow.
+- The arrows will be styled in a subtle muted color (e.g., `text-secondary/40`) so they guide the eye without overpowering the content.
+- Spacing will be adjusted slightly so arrows sit naturally between steps.
 
-1. **Breadcrumb Navigation** -- Products > Category > Product Name
-2. **Product Hero Section** (two-column layout)
-   - Left: Image gallery (1 main image + 3 thumbnails, clickable to swap)
-   - Right: Product info stack
-     - Series badge
-     - Product name + full name subtitle
-     - Therapy type tag
-     - Certification badges (CE, ISO, etc.)
-     - Model number
-     - Short description
-     - CTA buttons row: "Contact Sales" (primary), "WhatsApp" (outline with icon), "Download Brochure" (outline)
-3. **Product Demo Video** -- Embedded video section (placeholder-ready for YouTube/Vimeo URL)
-4. **Technical Specifications** -- Clean 2-column key:value grid (6 specs)
-5. **Standard Accessories** -- Card grid showing accessory name, quantity, and short description (up to 6)
-6. **Inquiry Form** -- Reuse existing InquiryForm component
-7. **Related Products** -- Other products from the same series or category
-
-## Data Structure Changes
-
-Extend the `Product` interface in `src/data/products.ts` with new optional fields so existing code doesn't break:
+### Visual Structure
 
 ```text
-Product (extended)
-  +-- fullName: string
-  +-- therapyType: string
-  +-- certifications: string[]
-  +-- modelNumber: string
-  +-- images: { main: string, gallery: string[] }
-  +-- brochureUrl?: string
-  +-- demoVideoUrl?: string
-  +-- techSpecs: { key: string, value: string }[]
-  +-- accessories: { name: string, quantity: string, description: string }[]
+  [Icon]  Conceptualization & Research
+            Description text...
+    |
+    v
+  [Icon]  Prototyping & Simulation
+            Description text...
+    |
+    v
+  [Icon]  Iterative Clinical Testing
+            Description text...
+    |
+    v
+  [Icon]  Final Performance Validation
+            Description text...
 ```
 
-All new fields will be optional so existing product card listings continue to work unchanged. Each product in the data array will be populated with sample data for one product (448K TECAR) as a template.
+### Technical Details
 
-## New Files
+**File: `src/components/about/RnDCycle.tsx`**
 
-| File | Purpose |
-|------|---------|
-| `src/pages/ProductDetail.tsx` | Page wrapper with breadcrumb, layout, and section composition |
-| `src/components/products/ProductGallery.tsx` | Image gallery with main image + thumbnail switching |
-| `src/components/products/ProductInfo.tsx` | Right-column info block (name, badges, CTAs) |
-| `src/components/products/TechSpecs.tsx` | 2-column specs grid |
-| `src/components/products/Accessories.tsx` | Accessories card grid |
-| `src/components/products/RelatedProducts.tsx` | Horizontal row of related ProductCards |
+1. Import `ChevronDown` from `lucide-react`.
+2. Remove `divide-y divide-border` from the steps container `div`.
+3. Update the `.map()` rendering to insert an arrow connector element after each step except the last:
+   - The arrow will be a small `ChevronDown` icon wrapped in a `div` that is aligned to the left icon column using the same `flex` + padding structure.
+   - Arrow styling: `text-secondary/40`, sized around `h-5 w-5`, centered under the icon column.
+4. Adjust vertical padding on steps (keep `py-6` or similar) so the arrows sit comfortably between items.
 
-## Modified Files
+No other files need to change. The layout remains a vertical list -- only the visual connectors between steps are added.
 
-| File | Change |
-|------|--------|
-| `src/data/products.ts` | Extend Product interface + add detail data for 448K TECAR as sample |
-| `src/App.tsx` | Add route `/products/:productId` |
-| `src/components/products/ProductCard.tsx` | Link card to `/products/:productId` instead of `/contact` |
-
-## Routing
-
-- New route: `/products/:productId`
-- ProductCard "Inquire Now" button becomes "View Details" linking to the product page
-- Product page has its own CTAs for sales contact
-
-## Admin-Ready Design Decisions
-
-- All product detail data lives in one flat array in `src/data/products.ts` -- swapping to a Supabase query later requires changing only the data source, not the components
-- Each section component receives props (not hardcoded data), making them reusable
-- Image URLs are stored as strings, ready to point to Supabase Storage when the admin CMS is built
-- Video and brochure URLs are optional fields, so products without them simply skip those sections
-
-## Technical Notes
-
-- Image gallery uses React state for active image (no extra dependencies)
-- WhatsApp CTA links to `https://wa.me/919811567982?text=...` with product name pre-filled
-- Brochure download uses a simple anchor tag with `download` attribute
-- Demo video renders as an iframe (YouTube embed) or is hidden if no URL is provided
-- All new components follow the existing design system (Plus Jakarta Sans, heading/primary/secondary colors, rounded corners, shadow patterns)
