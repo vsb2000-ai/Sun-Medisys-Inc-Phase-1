@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { getSeriesById } from "@/data/products";
+import { useSeries, getSeriesFromList } from "@/hooks/useProducts";
 
 interface SeriesBadgeProps {
   seriesId: string;
@@ -7,7 +7,9 @@ interface SeriesBadgeProps {
 }
 
 const SeriesBadge = ({ seriesId, clickable = true }: SeriesBadgeProps) => {
-  const seriesData = getSeriesById(seriesId);
+  const { data: seriesList = [] } = useSeries();
+  const seriesData = getSeriesFromList(seriesList, seriesId);
+
   if (!seriesData) return null;
 
   const className = `inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors ${seriesData.color}`;

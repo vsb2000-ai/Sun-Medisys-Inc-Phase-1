@@ -2,10 +2,10 @@ import { ArrowRight, CircleCheckBig } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SeriesBadge from "./SeriesBadge";
-import type { Product } from "@/data/products";
+import type { DbProduct } from "@/hooks/useProducts";
 
 interface ProductCardProps {
-  product: Product;
+  product: DbProduct;
 }
 
 const ProductCard = ({ product }: ProductCardProps) => {
@@ -20,7 +20,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         />
         {/* Series Badge overlay */}
         <div className="absolute top-3 left-3">
-          <SeriesBadge seriesId={product.seriesId} />
+          <SeriesBadge seriesId={product.series_id} />
         </div>
       </div>
 
