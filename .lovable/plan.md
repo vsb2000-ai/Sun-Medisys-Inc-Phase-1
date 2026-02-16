@@ -1,56 +1,130 @@
 
 
-# Admin Panel - Phase 1: Setup and Product Management
+## Plan: Connect Frontend to Supabase + Set Up File Storage
 
-## Overview
-We'll build the admin panel starting with Supabase setup and a Product Management CRUD interface. This is the first phase of a multi-phase admin panel that will eventually cover leads, content management, and more.
+### Part 1: Verify Database on the Website
 
-## Step 1: Connect Supabase
-- Enable Supabase (Lovable Cloud) on the project to get database, auth, and storage capabilities
+Currently, the website reads product data from a **static file** (`src/data/products.ts`). All frontend components -- `CategoryBrowser`, `SeriesExplorer`, `SeriesDetail`, `ProductCard`, and `FeaturedProducts` -- import directly from this file. To see your Supabase data reflected on the website, we need to switch these components to fetch from the database.
 
-## Step 2: Database Schema
-Create tables mirroring the existing static data structure:
+**What we'll do:**
 
-- **categories** table: id (text, PK), name, description, image, featured (boolean), created_at
-- **series** table: id (text, PK), name, description, color, created_at
-- **products** table: id (text, PK), name, category_id (FK), series_id (FK), description, image, usps (text array), created_at, updated_at
-- **user_roles** table: for admin access control (following the security pattern with `app_role` enum and `has_role` helper function)
-- RLS policies: Only admins can insert/update/delete; public can read
+1. **Create a data-fetching hook** (`src/hooks/useProducts.ts`) using React Query that fetches categories, series, and products from Supabase
+2. **Update `CategoryBrowser`** to fetch categories and products from Supabase instead of the static import
+3. **Update `SeriesExplorer`** to fetch series data from Supabase
+4. **Update `SeriesDetail`** page to fetch from Supabase
+5. **Update `ProductCard`** to handle the new data shape (column names use `category_id`/`series_id` instead of `categoryId`/`seriesId`)
+6. **Keep `src/data/products.ts` as a fallback** until we confirm everything works
 
-## Step 3: Seed Existing Data
-Migrate the 6 categories, 4 series, and 16 products from `src/data/products.ts` into the database
+**Quick verification step (before any code changes):** You can check your data is in Supabase right now by navigating to `/admin/products` after logging in -- that page already fetches from Supabase.
 
-## Step 4: Admin Authentication
-- Create `/admin/login` page with email/password auth via Supabase Auth
-- Protected route wrapper that checks admin role
-- Simple layout with sidebar navigation for admin pages
+---
 
-## Step 5: Product Management Page (`/admin/products`)
-- **Product list view**: Searchable, filterable table showing all products with category/series badges
-- **Add product**: Form with fields for name, category (dropdown), series (dropdown), description, image upload, and USPs
-- **Edit product**: Pre-filled form for updating existing products
-- **Delete product**: Confirmation dialog before deletion
-- Inline management for categories and series (add/edit/delete from the same page or separate sub-tabs)
+### Part 2: Set Up Supabase Storage for Product Assets
 
-## Step 6: Update Frontend Data Layer
-- Replace static imports from `src/data/products.ts` with Supabase queries using TanStack Query
-- Keep the same interfaces/types for backward compatibility
-- All existing pages (Products, SeriesDetail, Index) will fetch from the database instead of static data
+For uploading product images, videos, manuals, and brochures, we'll use **Supabase Storage** buckets.
 
-## Technical Details
+**Storage structure:**
 
-### New Files
-- `src/pages/admin/Login.tsx` - Admin login page
-- `src/pages/admin/Products.tsx` - Product management CRUD
-- `src/components/admin/AdminLayout.tsx` - Sidebar layout for admin pages
-- `src/components/admin/ProtectedRoute.tsx` - Auth guard component
-- `src/components/admin/ProductForm.tsx` - Reusable add/edit form
-- `src/integrations/supabase/` - Auto-generated client and types
+```text
+product-assets/          (public bucket - for images & videos)
+  images/
+    {product-id}/
+      main.webp          (primary product image)
+      gallery-1.webp     (additional gallery images)
+      gallery-2.webp
+  videos/
+    {product-id}/
+      demo.mp4
 
-### New Routes
-- `/admin/login` - Login page
-- `/admin/products` - Product management
+product-documents/       (public bucket - for downloadable PDFs)
+  manuals/
+    {product-id}.pdf
+  brochures/
+    {product-id}.pdf
+```
 
-### Dependencies
-- Supabase client (auto-added when connecting)
-- Existing shadcn components (Table, Dialog, Form, Input, Select, Button) already installed
+**SQL to run in Supabase SQL Editor:**
+
+```sql
+-- Create public bucket for images and videos
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('product-assets', 'product-assets', true);
+
+-- Create public bucket for manuals and brochures
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('product-documents', 'product-documents', true);
+
+-- RLS: Anyone can view product assets
+CREATE POLICY "Public read access for product assets"
+ON storage.objects FOR SELECT
+TO public
+USING (bucket_id IN ('product-assets', 'product-documents'));
+
+-- RLS: Only admins can upload/update/delete
+CREATE POLICY "Admins can manage product assets"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (
+  bucket_id IN ('product-assets', 'product-documents')
+  AND public.has_role(auth.uid(), 'admin')
+);
+
+CREATE POLICY "Admins can update product assets"
+ON storage.objects FOR UPDATE
+TO authenticated
+USING (
+  bucket_id IN ('product-assets', 'product-documents')
+  AND public.has_role(auth.uid(), 'admin')
+);
+
+CREATE POLICY "Admins can delete product assets"
+ON storage.objects FOR DELETE
+TO authenticated
+USING (
+  bucket_id IN ('product-assets', 'product-documents')
+  AND public.has_role(auth.uid(), 'admin')
+);
+```
+
+**What we'll build in the admin panel:**
+
+1. **Image upload component** in the product form -- drag-and-drop or click to upload, with preview
+2. **File upload fields** for manual and brochure PDFs
+3. Auto-generate the storage path using the product ID
+4. Store the resulting public URLs in the products table `image` column (and add new columns for `manual_url`, `brochure_url`, `gallery` if needed)
+
+---
+
+### Recommended Sequence
+
+| Step | Action | Who |
+|------|--------|-----|
+| 1 | Run the storage bucket SQL above in Supabase SQL Editor | You |
+| 2 | Test admin login at `/admin/login` and verify products load at `/admin/products` | You |
+| 3 | I switch frontend components to fetch from Supabase | Lovable |
+| 4 | I add image/file upload to admin product form | Lovable |
+| 5 | Test everything end-to-end | You |
+
+---
+
+### Technical Details
+
+**New/modified files:**
+- `src/hooks/useProducts.ts` -- New React Query hooks for fetching categories, series, products
+- `src/components/products/CategoryBrowser.tsx` -- Replace static import with Supabase query
+- `src/components/products/SeriesExplorer.tsx` -- Replace static import with Supabase query
+- `src/pages/SeriesDetail.tsx` -- Replace static import with Supabase query
+- `src/components/products/ProductCard.tsx` -- Update field names (`category_id` vs `categoryId`)
+- `src/components/products/SeriesBadge.tsx` -- Update to use fetched series data
+- `src/pages/admin/Products.tsx` -- Add image upload, file upload fields
+- `src/data/products.ts` -- Keep as-is for reference, eventually remove
+
+**Database schema additions needed (run after storage SQL):**
+```sql
+ALTER TABLE public.products
+ADD COLUMN manual_url text,
+ADD COLUMN brochure_url text,
+ADD COLUMN video_url text,
+ADD COLUMN gallery text[] DEFAULT '{}'::text[];
+```
+
