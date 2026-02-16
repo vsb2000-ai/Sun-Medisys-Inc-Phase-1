@@ -1,12 +1,15 @@
 import { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { categories, products } from "@/data/products";
+import { useCategories, useProducts } from "@/hooks/useProducts";
 import ProductCard from "./ProductCard";
 
 const CategoryBrowser = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "all";
   const [activeCategory, setActiveCategory] = useState(initialCategory);
+
+  const { data: categories = [], isLoading: catLoading } = useCategories();
+  const { data: products = [], isLoading: prodLoading } = useProducts();
 
   useEffect(() => {
     const cat = searchParams.get("category");
@@ -26,7 +29,9 @@ const CategoryBrowser = () => {
   const filteredProducts =
     activeCategory === "all"
       ? products
-      : products.filter((p) => p.categoryId === activeCategory);
+      : products.filter((p) => p.category_id === activeCategory);
+
+  const loading = catLoading || prodLoading;
 
   return (
     <section id="browse-category" className="py-16 md:py-24 bg-background">
@@ -69,13 +74,17 @@ const CategoryBrowser = () => {
         </div>
 
         {/* Product Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {loading ? (
+          <p className="text-center text-muted-foreground py-12">Loading products...</p>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
 
-        {filteredProducts.length === 0 && (
+        {!loading && filteredProducts.length === 0 && (
           <p className="text-center text-muted-foreground py-12">
             No products found in this category.
           </p>

@@ -1,8 +1,12 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { series, getProductsBySeries, getCategoriesForSeries } from "@/data/products";
+import { useSeries, useProducts, useCategories, getCategoriesFromProducts } from "@/hooks/useProducts";
 
 const SeriesExplorer = () => {
+  const { data: seriesList = [] } = useSeries();
+  const { data: allProducts = [] } = useProducts();
+  const { data: allCategories = [] } = useCategories();
+
   return (
     <section className="py-16 md:py-24 bg-muted">
       <div className="container mx-auto px-4">
@@ -19,9 +23,9 @@ const SeriesExplorer = () => {
 
         {/* Series Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {series.map((s) => {
-            const productCount = getProductsBySeries(s.id).length;
-            const seriesCategories = getCategoriesForSeries(s.id);
+          {seriesList.map((s) => {
+            const seriesProducts = allProducts.filter((p) => p.series_id === s.id);
+            const seriesCategories = getCategoriesFromProducts(seriesProducts, allCategories);
 
             return (
               <Link
@@ -42,7 +46,7 @@ const SeriesExplorer = () => {
 
                 {/* Metadata */}
                 <div className="text-xs text-muted-foreground mb-4">
-                  <span className="font-medium text-heading">{productCount} devices</span>
+                  <span className="font-medium text-heading">{seriesProducts.length} devices</span>
                   {" · "}
                   {seriesCategories.map((c) => c.name).join(", ")}
                 </div>
