@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import {
   Image,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -30,8 +31,20 @@ const navItems = [
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const [loading, setLoading] = useState(false);
+  const [newInquiryCount, setNewInquiryCount] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const fetchNewCount = async () => {
+      const { count } = await supabase
+        .from("inquiries")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "New");
+      setNewInquiryCount(count ?? 0);
+    };
+    fetchNewCount();
+  }, [location.pathname]);
 
   const handleLogout = async () => {
     setLoading(true);
@@ -70,6 +83,11 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               >
                 <item.icon className="w-4 h-4" />
                 {item.label}
+                {item.path === "/admin/inquiries" && newInquiryCount > 0 && (
+                  <Badge variant="destructive" className="ml-auto h-5 min-w-[20px] px-1.5 text-[10px]">
+                    {newInquiryCount}
+                  </Badge>
+                )}
               </button>
             );
           })}

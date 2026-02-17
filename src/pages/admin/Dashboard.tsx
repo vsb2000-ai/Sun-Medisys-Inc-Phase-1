@@ -18,6 +18,8 @@ interface DashboardStats {
   products: number;
   categories: number;
   series: number;
+  inquiries: number;
+  newInquiries: number;
 }
 
 const quickLinks = [
@@ -29,23 +31,27 @@ const quickLinks = [
 ];
 
 export default function AdminDashboard() {
-  const [stats, setStats] = useState<DashboardStats>({ products: 0, categories: 0, series: 0 });
+  const [stats, setStats] = useState<DashboardStats>({ products: 0, categories: 0, series: 0, inquiries: 0, newInquiries: 0 });
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const [productsRes, categoriesRes, seriesRes] = await Promise.all([
+        const [productsRes, categoriesRes, seriesRes, inquiriesRes, newInquiriesRes] = await Promise.all([
           supabase.from("products").select("id", { count: "exact", head: true }),
           supabase.from("categories").select("id", { count: "exact", head: true }),
           supabase.from("series").select("id", { count: "exact", head: true }),
+          supabase.from("inquiries").select("id", { count: "exact", head: true }),
+          supabase.from("inquiries").select("id", { count: "exact", head: true }).eq("status", "New"),
         ]);
 
         setStats({
           products: productsRes.count ?? 0,
           categories: categoriesRes.count ?? 0,
           series: seriesRes.count ?? 0,
+          inquiries: inquiriesRes.count ?? 0,
+          newInquiries: newInquiriesRes.count ?? 0,
         });
       } finally {
         setLoading(false);
@@ -59,6 +65,8 @@ export default function AdminDashboard() {
     { label: "Total Products", value: stats.products, icon: Package, color: "text-primary" },
     { label: "Categories", value: stats.categories, icon: FolderTree, color: "text-secondary" },
     { label: "Product Series", value: stats.series, icon: Layers, color: "text-primary" },
+    { label: "Total Inquiries", value: stats.inquiries, icon: Inbox, color: "text-secondary" },
+    { label: "New Leads", value: stats.newInquiries, icon: Inbox, color: "text-destructive" },
   ];
 
   return (
@@ -71,7 +79,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-8">
           {statCards.map((stat) => (
             <Card key={stat.label}>
               <CardContent className="p-6">
@@ -119,21 +127,26 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* Info Banner */}
-        <Card className="border-secondary/30 bg-secondary/5">
-          <CardContent className="p-5 flex items-start gap-4">
-            <div className="h-10 w-10 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
-              <Inbox className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="font-medium text-heading text-sm">Coming Soon</p>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Inquiry form submissions and analytics will be available once the database tables are set up. 
-                We'll build each section one by one.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+        {stats.newInquiries > 0 && (
+          <Card className="border-destructive/30 bg-destructive/5">
+            <CardContent className="p-5 flex items-start gap-4">
+              <div className="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center text-destructive shrink-0">
+                <Inbox className="h-5 w-5" />
+              </div>
+              <div className="flex-1">
+                <p className="font-medium text-heading text-sm">
+                  {stats.newInquiries} New {stats.newInquiries === 1 ? "Inquiry" : "Inquiries"}
+                </p>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  You have unreviewed lead submissions waiting for action.
+                </p>
+              </div>
+              <Button size="sm" variant="outline" onClick={() => navigate("/admin/inquiries")}>
+                View <ArrowRight className="h-3 w-3 ml-1" />
+              </Button>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </AdminLayout>
   );
