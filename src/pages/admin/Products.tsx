@@ -8,7 +8,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
-import { Plus, Edit2, Trash2, Upload, Loader2 } from "lucide-react";
+import { Plus, Edit2, Trash2, Upload, Loader2, Star } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 
 interface Product {
   id: string;
@@ -18,6 +19,7 @@ interface Product {
   series_id: string;
   image: string;
   usps: string[];
+  featured: boolean;
   created_at: string;
 }
 
@@ -49,6 +51,7 @@ export default function AdminProducts() {
     series_id: "",
     image: "",
     usps: ["", "", ""],
+    featured: false,
   });
 
   useEffect(() => {
@@ -155,7 +158,7 @@ export default function AdminProducts() {
 
       setDialogOpen(false);
       setEditingProduct(null);
-      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", "", ""] });
+      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", "", ""], featured: false });
       fetchProducts();
     } catch (err) {
       const error = err as Error;
@@ -185,6 +188,7 @@ export default function AdminProducts() {
       series_id: product.series_id,
       image: product.image,
       usps: [usps[0] || "", usps[1] || "", usps[2] || ""],
+      featured: product.featured || false,
     });
     setDialogOpen(true);
   };
@@ -193,7 +197,7 @@ export default function AdminProducts() {
     setDialogOpen(open);
     if (!open) {
       setEditingProduct(null);
-      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", "", ""] });
+      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", "", ""], featured: false });
     }
   };
 
@@ -327,6 +331,16 @@ export default function AdminProducts() {
                     />
                   </div>
                 ))}
+                <div className="flex items-center justify-between rounded-lg border p-3">
+                  <div>
+                    <label className="text-sm font-medium">Featured Product</label>
+                    <p className="text-xs text-muted-foreground">Show on homepage featured section</p>
+                  </div>
+                  <Switch
+                    checked={formData.featured}
+                    onCheckedChange={(checked) => setFormData({ ...formData, featured: checked })}
+                  />
+                </div>
                 <Button onClick={handleSave} className="w-full">
                   {editingProduct ? "Update Product" : "Create Product"}
                 </Button>
