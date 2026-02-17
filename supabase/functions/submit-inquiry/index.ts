@@ -1,3 +1,4 @@
+// Submit Inquiry Edge Function — handles validation, rate limiting, spam detection
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
