@@ -29,6 +29,7 @@ export interface DbProduct {
   description: string;
   image: string;
   usps: string[];
+  featured: boolean;
   created_at: string;
   manual_url?: string | null;
   brochure_url?: string | null;
