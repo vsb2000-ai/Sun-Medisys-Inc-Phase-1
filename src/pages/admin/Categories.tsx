@@ -65,7 +65,6 @@ export default function AdminCategories() {
     name: "",
     description: "",
     image: "",
-    featured: false,
   });
 
   useEffect(() => {
@@ -110,7 +109,6 @@ export default function AdminCategories() {
             name: formData.name,
             description: formData.description,
             image: formData.image,
-            featured: formData.featured,
           })
           .eq("id", editingCategory.id);
         if (error) throw error;
@@ -128,7 +126,6 @@ export default function AdminCategories() {
           name: formData.name,
           description: formData.description,
           image: formData.image,
-          featured: formData.featured,
           display_order: maxOrder + 1,
           visible: true,
         });
@@ -228,14 +225,13 @@ export default function AdminCategories() {
       name: cat.name,
       description: cat.description,
       image: cat.image,
-      featured: cat.featured ?? false,
     });
     setDialogOpen(true);
   };
 
   const resetForm = () => {
     setEditingCategory(null);
-    setFormData({ name: "", description: "", image: "", featured: false });
+    setFormData({ name: "", description: "", image: "" });
   };
 
   const handleDialogOpenChange = (open: boolean) => {
@@ -312,17 +308,6 @@ export default function AdminCategories() {
                       className="mt-2 h-24 w-auto rounded-lg object-cover"
                     />
                   )}
-                </div>
-                <div className="flex items-center gap-3">
-                  <Switch
-                    checked={formData.featured}
-                    onCheckedChange={(checked) =>
-                      setFormData({ ...formData, featured: checked })
-                    }
-                  />
-                  <label className="text-sm font-medium">
-                    Featured on homepage
-                  </label>
                 </div>
                 <Button onClick={handleSave} className="w-full">
                   {editingCategory ? "Update Category" : "Create Category"}
