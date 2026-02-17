@@ -58,13 +58,35 @@ const InquiryForm = () => {
   });
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    toast({
-      title: "Quote Request Submitted!",
-      description: "We'll get back to you within 24 hours."
-    });
-    form.reset();
-    setIsSubmitting(false);
+    try {
+      const { supabase } = await import("@/lib/supabase");
+      const { data: result, error } = await supabase.functions.invoke("submit-inquiry", {
+        body: {
+          full_name: data.fullName,
+          email: data.email || null,
+          country: data.country,
+          phone: data.phone,
+          product_of_interest: data.productOfInterest || null,
+          additional_details: data.additionalDetails || null,
+          source_page: window.location.pathname,
+        },
+      });
+      if (error) throw error;
+      toast({
+        title: "Quote Request Submitted!",
+        description: "We'll get back to you within 24 hours.",
+      });
+      form.reset();
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      toast({
+        title: "Submission Failed",
+        description: message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
   return <section id="inquiry" className="py-16 md:py-24 bg-muted">
       <div className="container mx-auto px-4">
