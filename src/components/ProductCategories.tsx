@@ -71,15 +71,15 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
       className="group bg-card rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer block"
     >
       {/* Category Image */}
-      <div className="rounded-t-2xl overflow-hidden bg-white">
+      <div className="rounded-t-2xl overflow-hidden bg-white aspect-[4/3]">
         {category.image ? (
           <img
             src={category.image}
             alt={category.name}
-            className="w-full h-auto object-cover transform transition-transform duration-500 ease-out group-hover:scale-110"
+            className="w-full h-full object-cover transform transition-transform duration-500 ease-out group-hover:scale-110"
           />
         ) : (
-          <div className="w-full h-48 bg-muted flex items-center justify-center text-muted-foreground">
+          <div className="w-full h-full bg-muted flex items-center justify-center text-muted-foreground">
             No image
           </div>
         )}
