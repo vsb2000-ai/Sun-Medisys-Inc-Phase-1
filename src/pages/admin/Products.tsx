@@ -84,12 +84,31 @@ export default function AdminProducts() {
     if (data) setSeries(data);
   };
 
+  const deleteOldImage = async (imageUrl: string) => {
+    if (!imageUrl) return;
+    try {
+      const url = new URL(imageUrl);
+      const parts = url.pathname.split("/product-assets/");
+      if (parts.length === 2) {
+        const oldPath = decodeURIComponent(parts[1]);
+        await supabase.storage.from("product-assets").remove([oldPath]);
+      }
+    } catch {
+      // Not a storage URL, skip cleanup
+    }
+  };
+
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setUploading(true);
     try {
+      // Delete old image if exists
+      if (formData.image) {
+        await deleteOldImage(formData.image);
+      }
+
       const fileExt = file.name.split(".").pop();
       const filePath = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
 
