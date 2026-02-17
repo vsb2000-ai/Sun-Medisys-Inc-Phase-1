@@ -30,7 +30,7 @@ export default function AdminLogin() {
           title: "Success",
           description: "Logged in successfully",
         });
-        navigate("/admin/products");
+        navigate("/admin");
       }
     } catch (err) {
       const error = err as Error;
