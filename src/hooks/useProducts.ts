@@ -8,6 +8,8 @@ export interface DbCategory {
   description: string;
   image: string;
   featured: boolean | null;
+  display_order: number;
+  visible: boolean;
   created_at: string;
 }
 
@@ -43,7 +45,8 @@ export function useCategories() {
       const { data, error } = await supabase
         .from("categories")
         .select("*")
-        .order("name");
+        .eq("visible", true)
+        .order("display_order");
       if (error) throw error;
       return data as DbCategory[];
     },
