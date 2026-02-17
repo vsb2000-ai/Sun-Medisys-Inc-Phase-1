@@ -6,8 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
-import { Plus, Edit2, Trash2 } from "lucide-react";
+import { Plus, Edit2, Trash2, Upload, Loader2 } from "lucide-react";
 
 interface Product {
   id: string;
@@ -20,26 +21,40 @@ interface Product {
   created_at: string;
 }
 
+interface Category {
+  id: string;
+  name: string;
+}
+
+interface Series {
+  id: string;
+  name: string;
+}
+
 export default function AdminProducts() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [series, setSeries] = useState<Series[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [uploading, setUploading] = useState(false);
   const { toast } = useToast();
 
-  // Form state
   const [formData, setFormData] = useState({
     name: "",
     description: "",
     category_id: "",
     series_id: "",
     image: "",
-    usps: ["", ""],
+    usps: ["", "", ""],
   });
 
   useEffect(() => {
     fetchProducts();
+    fetchCategories();
+    fetchSeries();
   }, []);
 
   const fetchProducts = async () => {
@@ -49,107 +64,108 @@ export default function AdminProducts() {
         .from("products")
         .select("*")
         .order("created_at", { ascending: false });
-
       if (error) throw error;
       setProducts(data || []);
     } catch (err) {
       const error = err as Error;
-      toast({
-        title: "Error",
-        description: error.message || "Failed to fetch products",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: error.message || "Failed to fetch products", variant: "destructive" });
     } finally {
       setLoading(false);
     }
   };
 
+  const fetchCategories = async () => {
+    const { data } = await supabase.from("categories").select("id, name").order("display_order");
+    if (data) setCategories(data);
+  };
+
+  const fetchSeries = async () => {
+    const { data } = await supabase.from("series").select("id, name").order("name");
+    if (data) setSeries(data);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    try {
+      const fileExt = file.name.split(".").pop();
+      const filePath = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("product-assets")
+        .upload(filePath, file);
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from("product-assets")
+        .getPublicUrl(filePath);
+
+      setFormData((prev) => ({ ...prev, image: urlData.publicUrl }));
+      toast({ title: "Success", description: "Image uploaded" });
+    } catch (err) {
+      const error = err as Error;
+      toast({ title: "Upload Error", description: error.message, variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const handleSave = async () => {
     if (!formData.name || !formData.description) {
-      toast({
-        title: "Validation Error",
-        description: "Please fill in all required fields",
-        variant: "destructive",
-      });
+      toast({ title: "Validation Error", description: "Please fill in all required fields", variant: "destructive" });
       return;
     }
 
     try {
+      const payload = {
+        ...formData,
+        usps: formData.usps.filter((u) => u.trim()),
+      };
+
       if (editingProduct) {
-        // Update
-        const { error } = await supabase
-          .from("products")
-          .update({
-            ...formData,
-            usps: formData.usps.filter((u) => u.trim()),
-          })
-          .eq("id", editingProduct.id);
-
+        const { error } = await supabase.from("products").update(payload).eq("id", editingProduct.id);
         if (error) throw error;
-        toast({
-          title: "Success",
-          description: "Product updated successfully",
-        });
+        toast({ title: "Success", description: "Product updated successfully" });
       } else {
-        // Create
-        const { error } = await supabase
-          .from("products")
-          .insert({
-            id: Math.random().toString(36).substr(2, 9),
-            ...formData,
-            usps: formData.usps.filter((u) => u.trim()),
-          });
-
+        const { error } = await supabase.from("products").insert({ id: Math.random().toString(36).substr(2, 9), ...payload });
         if (error) throw error;
-        toast({
-          title: "Success",
-          description: "Product created successfully",
-        });
+        toast({ title: "Success", description: "Product created successfully" });
       }
 
       setDialogOpen(false);
       setEditingProduct(null);
-      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", ""] });
+      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", "", ""] });
       fetchProducts();
     } catch (err) {
       const error = err as Error;
-      toast({
-        title: "Error",
-        description: error.message || "Failed to save product",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: error.message || "Failed to save product", variant: "destructive" });
     }
   };
 
   const handleDelete = async (id: string) => {
     try {
       const { error } = await supabase.from("products").delete().eq("id", id);
-
       if (error) throw error;
-      toast({
-        title: "Success",
-        description: "Product deleted successfully",
-      });
+      toast({ title: "Success", description: "Product deleted successfully" });
       fetchProducts();
     } catch (err) {
       const error = err as Error;
-      toast({
-        title: "Error",
-        description: error.message || "Failed to delete product",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: error.message || "Failed to delete product", variant: "destructive" });
     }
   };
 
   const handleEdit = (product: Product) => {
     setEditingProduct(product);
+    const usps = product.usps || [];
     setFormData({
       name: product.name,
       description: product.description,
       category_id: product.category_id,
       series_id: product.series_id,
       image: product.image,
-      usps: product.usps || ["", ""],
+      usps: [usps[0] || "", usps[1] || "", usps[2] || ""],
     });
     setDialogOpen(true);
   };
@@ -158,9 +174,12 @@ export default function AdminProducts() {
     setDialogOpen(open);
     if (!open) {
       setEditingProduct(null);
-      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", ""] });
+      setFormData({ name: "", description: "", category_id: "", series_id: "", image: "", usps: ["", "", ""] });
     }
   };
+
+  const getCategoryName = (id: string) => categories.find((c) => c.id === id)?.name || id;
+  const getSeriesName = (id: string) => series.find((s) => s.id === id)?.name || id;
 
   const filteredProducts = products.filter(
     (p) =>
@@ -183,7 +202,7 @@ export default function AdminProducts() {
                 Add Product
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="max-h-[85vh] overflow-y-auto">
               <DialogHeader>
                 <DialogTitle>{editingProduct ? "Edit Product" : "Add New Product"}</DialogTitle>
                 <DialogDescription>
@@ -208,53 +227,87 @@ export default function AdminProducts() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Category ID</label>
-                  <Input
+                  <label className="text-sm font-medium">Category</label>
+                  <Select
                     value={formData.category_id}
-                    onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
-                    placeholder="e.g., tens-therapy"
-                  />
+                    onValueChange={(val) => setFormData({ ...formData, category_id: val })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.map((cat) => (
+                        <SelectItem key={cat.id} value={cat.id}>
+                          {cat.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Series ID</label>
-                  <Input
+                  <label className="text-sm font-medium">Series</label>
+                  <Select
                     value={formData.series_id}
-                    onChange={(e) => setFormData({ ...formData, series_id: e.target.value })}
-                    placeholder="e.g., dyno-series"
-                  />
+                    onValueChange={(val) => setFormData({ ...formData, series_id: val })}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a series" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {series.map((s) => (
+                        <SelectItem key={s.id} value={s.id}>
+                          {s.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Image URL</label>
+                  <label className="text-sm font-medium">Product Image</label>
+                  <div className="flex items-center gap-3 mt-1">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="gap-2"
+                      disabled={uploading}
+                      onClick={() => document.getElementById("product-image-input")?.click()}
+                    >
+                      {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                      {uploading ? "Uploading..." : "Upload Image"}
+                    </Button>
+                    <input
+                      id="product-image-input"
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={handleImageUpload}
+                    />
+                    {formData.image && (
+                      <img src={formData.image} alt="Preview" className="h-10 w-10 rounded object-cover border" />
+                    )}
+                  </div>
                   <Input
                     value={formData.image}
                     onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                    placeholder="https://..."
+                    placeholder="Or paste image URL"
+                    className="mt-2"
                   />
                 </div>
-                <div>
-                  <label className="text-sm font-medium">USP 1</label>
-                  <Input
-                    value={formData.usps[0]}
-                    onChange={(e) => {
-                      const newUsps = [...formData.usps];
-                      newUsps[0] = e.target.value;
-                      setFormData({ ...formData, usps: newUsps });
-                    }}
-                    placeholder="First unique selling point"
-                  />
-                </div>
-                <div>
-                  <label className="text-sm font-medium">USP 2</label>
-                  <Input
-                    value={formData.usps[1]}
-                    onChange={(e) => {
-                      const newUsps = [...formData.usps];
-                      newUsps[1] = e.target.value;
-                      setFormData({ ...formData, usps: newUsps });
-                    }}
-                    placeholder="Second unique selling point"
-                  />
-                </div>
+                {[0, 1, 2].map((i) => (
+                  <div key={i}>
+                    <label className="text-sm font-medium">USP {i + 1}</label>
+                    <Input
+                      value={formData.usps[i]}
+                      onChange={(e) => {
+                        const newUsps = [...formData.usps];
+                        newUsps[i] = e.target.value;
+                        setFormData({ ...formData, usps: newUsps });
+                      }}
+                      placeholder={`Unique selling point ${i + 1}`}
+                    />
+                  </div>
+                ))}
                 <Button onClick={handleSave} className="w-full">
                   {editingProduct ? "Update Product" : "Create Product"}
                 </Button>
@@ -295,17 +348,13 @@ export default function AdminProducts() {
                 {filteredProducts.map((product) => (
                   <TableRow key={product.id}>
                     <TableCell className="font-medium">{product.name}</TableCell>
-                    <TableCell className="text-sm">{product.category_id}</TableCell>
-                    <TableCell className="text-sm">{product.series_id}</TableCell>
+                    <TableCell className="text-sm">{getCategoryName(product.category_id)}</TableCell>
+                    <TableCell className="text-sm">{getSeriesName(product.series_id)}</TableCell>
                     <TableCell className="text-sm text-muted-foreground max-w-xs truncate">
                       {product.description}
                     </TableCell>
                     <TableCell className="text-right space-x-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => handleEdit(product)}
-                      >
+                      <Button variant="ghost" size="sm" onClick={() => handleEdit(product)}>
                         <Edit2 className="w-4 h-4" />
                       </Button>
                       <AlertDialog>
