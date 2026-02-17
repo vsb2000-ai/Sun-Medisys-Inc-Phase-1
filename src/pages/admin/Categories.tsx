@@ -150,9 +150,16 @@ export default function AdminCategories() {
 
   const handleDelete = async (id: string) => {
     try {
+      // Delete related products first to avoid foreign key constraint
+      const { error: productsError } = await supabase
+        .from("products")
+        .delete()
+        .eq("category_id", id);
+      if (productsError) throw productsError;
+
       const { error } = await supabase.from("categories").delete().eq("id", id);
       if (error) throw error;
-      toast({ title: "Success", description: "Category deleted" });
+      toast({ title: "Success", description: "Category and its products deleted" });
       fetchCategories();
     } catch (err) {
       toast({
@@ -427,8 +434,8 @@ export default function AdminCategories() {
                               </AlertDialogTitle>
                               <AlertDialogDescription>
                                 Are you sure you want to delete "{cat.name}"?
-                                Products in this category won't be deleted but
-                                will become uncategorized.
+                                All products in this category will also be
+                                permanently deleted.
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogCancel>Cancel</AlertDialogCancel>
