@@ -17,10 +17,6 @@ const ProductCategories = () => {
 
   if (categories.length === 0) return null;
 
-  // Split: first 3 on top row, rest centered below
-  const topRow = categories.slice(0, 3);
-  const bottomRow = categories.slice(3);
-
   return (
     <section className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
@@ -35,21 +31,12 @@ const ProductCategories = () => {
           </p>
         </div>
 
-        {/* Top row */}
+        {/* Single uniform grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {topRow.map((category) => (
+          {categories.map((category) => (
             <CategoryCard key={category.id} category={category} />
           ))}
         </div>
-
-        {/* Bottom row centered */}
-        {bottomRow.length > 0 && (
-          <div className="grid md:grid-cols-2 gap-8 mt-8 max-w-4xl mx-auto">
-            {bottomRow.map((category) => (
-              <CategoryCard key={category.id} category={category} />
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );
@@ -88,7 +75,7 @@ const CategoryCard = ({ category }: CategoryCardProps) => {
       {/* Category Info */}
       <div className="p-6 bg-[#f2fdfc]">
         <h3 className="text-xl font-bold mb-2 text-heading">{category.name}</h3>
-        <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
+        <p className="text-muted-foreground text-sm mb-4 leading-relaxed line-clamp-3">
           {category.description}
         </p>
         <span className="inline-flex items-center text-secondary font-medium text-sm">
