@@ -8,9 +8,23 @@ const corsHeaders = {
 };
 
 const SPAM_KEYWORDS = [
-  "buy now", "click here", "free money", "lottery", "winner", "congratulations",
-  "viagra", "casino", "crypto", "bitcoin", "investment opportunity", "make money fast",
-  "nigerian prince", "wire transfer", "act now", "limited time", "no obligation",
+  "buy now",
+  "click here",
+  "free money",
+  "lottery",
+  "winner",
+  "congratulations",
+  "viagra",
+  "casino",
+  "crypto",
+  "bitcoin",
+  "investment opportunity",
+  "make money fast",
+  "nigerian prince",
+  "wire transfer",
+  "act now",
+  "limited time",
+  "no obligation",
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
