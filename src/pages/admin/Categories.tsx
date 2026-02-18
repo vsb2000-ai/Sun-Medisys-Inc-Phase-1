@@ -40,7 +40,8 @@ import {
   ArrowDown,
   Eye,
   EyeOff,
-  GripVertical,
+  Upload,
+  Loader2,
 } from "lucide-react";
 
 interface Category {
@@ -61,6 +62,7 @@ export default function AdminCategories() {
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const { toast } = useToast();
 
+  const [uploading, setUploading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -147,6 +149,10 @@ export default function AdminCategories() {
 
   const handleDelete = async (id: string) => {
     try {
+      // Clean up category image from storage
+      const cat = categories.find((c) => c.id === id);
+      if (cat?.image) await deleteOldImage(cat.image);
+
       // Delete related products first to avoid foreign key constraint
       const { error: productsError } = await supabase
         .from("products")
@@ -229,6 +235,52 @@ export default function AdminCategories() {
     setDialogOpen(true);
   };
 
+  const deleteOldImage = async (imageUrl: string) => {
+    if (!imageUrl) return;
+    try {
+      const url = new URL(imageUrl);
+      const parts = url.pathname.split("/product-assets/");
+      if (parts.length === 2) {
+        const oldPath = decodeURIComponent(parts[1]);
+        await supabase.storage.from("product-assets").remove([oldPath]);
+      }
+    } catch {
+      // Not a storage URL, skip cleanup
+    }
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    try {
+      // Delete old image if replacing
+      if (formData.image) {
+        await deleteOldImage(formData.image);
+      }
+
+      const fileExt = file.name.split(".").pop();
+      const filePath = `categories/${Date.now()}-${Math.random().toString(36).substr(2, 9)}.${fileExt}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from("product-assets")
+        .upload(filePath, file);
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabase.storage
+        .from("product-assets")
+        .getPublicUrl(filePath);
+
+      setFormData((prev) => ({ ...prev, image: urlData.publicUrl }));
+      toast({ title: "Success", description: "Image uploaded" });
+    } catch (err) {
+      toast({ title: "Upload Error", description: (err as Error).message, variant: "destructive" });
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const resetForm = () => {
     setEditingCategory(null);
     setFormData({ name: "", description: "", image: "" });
@@ -293,14 +345,28 @@ export default function AdminCategories() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm font-medium">Image URL</label>
-                  <Input
-                    value={formData.image}
-                    onChange={(e) =>
-                      setFormData({ ...formData, image: e.target.value })
-                    }
-                    placeholder="https://..."
-                  />
+                  <label className="text-sm font-medium">Image</label>
+                  <div className="mt-1">
+                    <label
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-md border border-input bg-background text-sm font-medium cursor-pointer hover:bg-accent transition-colors ${
+                        uploading ? "opacity-50 pointer-events-none" : ""
+                      }`}
+                    >
+                      {uploading ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Upload className="w-4 h-4" />
+                      )}
+                      {uploading ? "Uploading..." : "Upload Image"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={handleImageUpload}
+                        disabled={uploading}
+                      />
+                    </label>
+                  </div>
                   {formData.image && (
                     <img
                       src={formData.image}
