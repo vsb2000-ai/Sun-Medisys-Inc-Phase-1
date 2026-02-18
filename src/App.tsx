@@ -14,6 +14,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProducts from "./pages/admin/Products";
 import AdminCategories from "./pages/admin/Categories";
 import AdminInquiries from "./pages/admin/Inquiries";
+import AdminSeries from "./pages/admin/Series";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 
 const queryClient = new QueryClient();
@@ -52,6 +53,14 @@ const App = () => (
             element={
               <ProtectedRoute>
                 <AdminCategories />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/series"
+            element={
+              <ProtectedRoute>
+                <AdminSeries />
               </ProtectedRoute>
             }
           />
