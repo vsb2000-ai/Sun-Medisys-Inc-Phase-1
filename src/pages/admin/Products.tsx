@@ -8,8 +8,10 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
-import { Plus, Edit2, Trash2, Upload, Loader2, Star } from "lucide-react";
+import { Plus, Edit2, Trash2, Upload, Loader2, Star, ChevronDown, ChevronRight, Filter } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 
 interface Product {
   id: string;
@@ -31,6 +33,7 @@ interface Category {
 interface Series {
   id: string;
   name: string;
+  badge_color: string;
 }
 
 export default function AdminProducts() {
@@ -39,6 +42,8 @@ export default function AdminProducts() {
   const [series, setSeries] = useState<Series[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
+  const [filterCategory, setFilterCategory] = useState<string>("all");
+  const [openCategories, setOpenCategories] = useState<Set<string>>(new Set());
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -83,7 +88,7 @@ export default function AdminProducts() {
   };
 
   const fetchSeries = async () => {
-    const { data } = await supabase.from("series").select("id, name").order("name");
+    const { data } = await supabase.from("series").select("id, name, badge_color").order("name");
     if (data) setSeries(data);
   };
 
@@ -203,12 +208,48 @@ export default function AdminProducts() {
 
   const getCategoryName = (id: string) => categories.find((c) => c.id === id)?.name || id;
   const getSeriesName = (id: string) => series.find((s) => s.id === id)?.name || id;
+  const getSeriesBadgeColor = (id: string) => series.find((s) => s.id === id)?.badge_color || "bg-gray-100 text-gray-800";
 
-  const filteredProducts = products.filter(
-    (p) =>
+  const filteredProducts = products.filter((p) => {
+    const matchesSearch =
       p.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.description.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+      p.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = filterCategory === "all" || p.category_id === filterCategory;
+    return matchesSearch && matchesCategory;
+  });
+
+  // Group products by category
+  const groupedProducts = filteredProducts.reduce<Record<string, Product[]>>((acc, product) => {
+    const catId = product.category_id || "uncategorized";
+    if (!acc[catId]) acc[catId] = [];
+    acc[catId].push(product);
+    return acc;
+  }, {});
+
+  // Build ordered category list
+  const categoryOrder = [
+    ...categories.filter((c) => groupedProducts[c.id]),
+    ...(groupedProducts["uncategorized"] ? [{ id: "uncategorized", name: "Uncategorized" }] : []),
+  ];
+
+  // Initialize all categories as open on first render
+  useEffect(() => {
+    if (categories.length > 0 && openCategories.size === 0) {
+      setOpenCategories(new Set(categories.map((c) => c.id).concat("uncategorized")));
+    }
+  }, [categories]);
+
+  const toggleCategory = (catId: string) => {
+    setOpenCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(catId)) next.delete(catId);
+      else next.add(catId);
+      return next;
+    });
+  };
+
+  const expandAll = () => setOpenCategories(new Set(categoryOrder.map((c) => c.id)));
+  const collapseAll = () => setOpenCategories(new Set());
 
   return (
     <AdminLayout>
@@ -216,7 +257,9 @@ export default function AdminProducts() {
         <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-3xl font-bold text-heading">Products</h1>
-            <p className="text-muted-foreground mt-2">Manage your product catalog</p>
+            <p className="text-muted-foreground mt-2">
+              {products.length} products across {categories.length} categories
+            </p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={handleDialogOpenChange}>
             <DialogTrigger asChild>
@@ -349,71 +392,146 @@ export default function AdminProducts() {
           </Dialog>
         </div>
 
-        <div className="mb-6">
+        {/* Filters Row */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
           <Input
             placeholder="Search products by name or description..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
+            className="flex-1"
           />
+          <Select value={filterCategory} onValueChange={setFilterCategory}>
+            <SelectTrigger className="w-full sm:w-[200px]">
+              <div className="flex items-center gap-2">
+                <Filter className="w-4 h-4 text-muted-foreground" />
+                <SelectValue placeholder="All Categories" />
+              </div>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All Categories</SelectItem>
+              {categories.map((cat) => (
+                <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
+
+        {/* Expand/Collapse Controls */}
+        {filterCategory === "all" && (
+          <div className="flex gap-2 mb-4">
+            <Button variant="ghost" size="sm" onClick={expandAll} className="text-xs">
+              Expand All
+            </Button>
+            <Button variant="ghost" size="sm" onClick={collapseAll} className="text-xs">
+              Collapse All
+            </Button>
+          </div>
+        )}
 
         {loading ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground">Loading products...</p>
           </div>
-        ) : filteredProducts.length === 0 ? (
+        ) : categoryOrder.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-muted-foreground">No products found</p>
           </div>
         ) : (
-          <div className="border border-border rounded-lg overflow-hidden">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Series</TableHead>
-                  <TableHead>Description</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredProducts.map((product) => (
-                  <TableRow key={product.id}>
-                    <TableCell className="font-medium">{product.name}</TableCell>
-                    <TableCell className="text-sm">{getCategoryName(product.category_id)}</TableCell>
-                    <TableCell className="text-sm">{getSeriesName(product.series_id)}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground max-w-xs truncate">
-                      {product.description}
-                    </TableCell>
-                    <TableCell className="text-right space-x-2">
-                      <Button variant="ghost" size="sm" onClick={() => handleEdit(product)}>
-                        <Edit2 className="w-4 h-4" />
-                      </Button>
-                      <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <Button variant="ghost" size="sm">
-                            <Trash2 className="w-4 h-4" />
-                          </Button>
-                        </AlertDialogTrigger>
-                        <AlertDialogContent>
-                          <AlertDialogHeader>
-                            <AlertDialogTitle>Delete Product</AlertDialogTitle>
-                            <AlertDialogDescription>
-                              Are you sure you want to delete "{product.name}"? This action cannot be undone.
-                            </AlertDialogDescription>
-                          </AlertDialogHeader>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction onClick={() => handleDelete(product.id)}>
-                            Delete
-                          </AlertDialogAction>
-                        </AlertDialogContent>
-                      </AlertDialog>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+          <div className="space-y-4">
+            {categoryOrder.map((cat) => {
+              const catProducts = groupedProducts[cat.id] || [];
+              const isOpen = openCategories.has(cat.id);
+
+              return (
+                <div key={cat.id} className="border border-border rounded-lg overflow-hidden">
+                  {/* Category Header */}
+                  <button
+                    onClick={() => toggleCategory(cat.id)}
+                    className="w-full flex items-center justify-between px-5 py-3.5 bg-muted/50 hover:bg-muted transition-colors"
+                  >
+                    <div className="flex items-center gap-3">
+                      {isOpen ? (
+                        <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                      ) : (
+                        <ChevronRight className="w-4 h-4 text-muted-foreground" />
+                      )}
+                      <span className="font-semibold text-heading">{cat.name}</span>
+                      <Badge variant="secondary" className="text-xs">
+                        {catProducts.length} product{catProducts.length !== 1 ? "s" : ""}
+                      </Badge>
+                    </div>
+                  </button>
+
+                  {/* Products Table */}
+                  {isOpen && (
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead className="w-[250px]">Name</TableHead>
+                          <TableHead>Series</TableHead>
+                          <TableHead>Description</TableHead>
+                          <TableHead className="w-[80px] text-center">Featured</TableHead>
+                          <TableHead className="text-right w-[100px]">Actions</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {catProducts.map((product) => (
+                          <TableRow key={product.id}>
+                            <TableCell className="font-medium">
+                              <div className="flex items-center gap-2">
+                                {product.image && (
+                                  <img src={product.image} alt="" className="h-8 w-8 rounded object-cover border flex-shrink-0" />
+                                )}
+                                {product.name}
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              {product.series_id ? (
+                                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getSeriesBadgeColor(product.series_id)}`}>
+                                  {getSeriesName(product.series_id)}
+                                </span>
+                              ) : (
+                                <span className="text-xs text-muted-foreground">—</span>
+                              )}
+                            </TableCell>
+                            <TableCell className="text-sm text-muted-foreground max-w-xs truncate">
+                              {product.description}
+                            </TableCell>
+                            <TableCell className="text-center">
+                              {product.featured && <Star className="w-4 h-4 text-yellow-500 mx-auto fill-yellow-500" />}
+                            </TableCell>
+                            <TableCell className="text-right space-x-1">
+                              <Button variant="ghost" size="sm" onClick={() => handleEdit(product)}>
+                                <Edit2 className="w-4 h-4" />
+                              </Button>
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button variant="ghost" size="sm">
+                                    <Trash2 className="w-4 h-4" />
+                                  </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>Delete Product</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      Are you sure you want to delete "{product.name}"? This action cannot be undone.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction onClick={() => handleDelete(product.id)}>
+                                    Delete
+                                  </AlertDialogAction>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </div>
