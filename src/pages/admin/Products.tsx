@@ -226,9 +226,9 @@ export default function AdminProducts() {
     return acc;
   }, {});
 
-  // Build ordered category list
+  // Build ordered category list — show ALL categories, even empty ones
   const categoryOrder = [
-    ...categories.filter((c) => groupedProducts[c.id]),
+    ...categories,
     ...(groupedProducts["uncategorized"] ? [{ id: "uncategorized", name: "Uncategorized" }] : []),
   ];
 
