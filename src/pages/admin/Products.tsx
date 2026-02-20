@@ -33,7 +33,7 @@ interface Category {
 interface Series {
   id: string;
   name: string;
-  badge_color: string;
+  color: string;
 }
 
 export default function AdminProducts() {
@@ -88,7 +88,7 @@ export default function AdminProducts() {
   };
 
   const fetchSeries = async () => {
-    const { data } = await supabase.from("series").select("id, name, badge_color").order("name");
+    const { data } = await supabase.from("series").select("id, name, color").order("name");
     if (data) setSeries(data);
   };
 
@@ -208,7 +208,7 @@ export default function AdminProducts() {
 
   const getCategoryName = (id: string) => categories.find((c) => c.id === id)?.name || id;
   const getSeriesName = (id: string) => series.find((s) => s.id === id)?.name || id;
-  const getSeriesBadgeColor = (id: string) => series.find((s) => s.id === id)?.badge_color || "bg-gray-100 text-gray-800";
+  const getSeriesBadgeColor = (id: string) => series.find((s) => s.id === id)?.color || "bg-gray-100 text-gray-800";
 
   const filteredProducts = products.filter((p) => {
     const matchesSearch =
